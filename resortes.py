@@ -8,248 +8,237 @@ resortes_blueprint = Blueprint('resortes', __name__, template_folder='templates'
 
 # Datos de los resortes proporcionados
 resortes = [
-    {'tipo': '9X7', 'vueltas': 5.5, 'peso_por_resorte': 24.4, 'longitud': 0.80}, #se agrega la longitud de los resortes en centimetros.
-    {'tipo': '9X7', 'vueltas': 6, 'peso_por_resorte': 25.7, 'longitud': 0.80},
-    {'tipo': '9X7', 'vueltas': 6.5, 'peso_por_resorte': 26.9, 'longitud': 0.80},
-    {'tipo': '9X7', 'vueltas': 7, 'peso_por_resorte': 28.3, 'longitud': 0.80},
-    {'tipo': '9X7', 'vueltas': 7.5, 'peso_por_resorte': 29.7, 'longitud': 0.80},
-    {'tipo': '9X7', 'vueltas': 8, 'peso_por_resorte': 31.2, 'longitud': 0.80},
-    {'tipo': '9X7', 'vueltas': 8.5, 'peso_por_resorte': 32.8, 'longitud': 0.80},
-    {'tipo': '9X7', 'vueltas': 9, 'peso_por_resorte': 34.4, 'longitud': 0.80},
-    {'tipo': '9X7', 'vueltas': 9.5, 'peso_por_resorte': 36.1, 'longitud': 0.80},
+    {'tipo': '9X7', 'vueltas': 5.5, 'peso_por_resorte': 26.7, 'longitud': 0.80}, #se agrega la longitud de los resortes en metros.
+    {'tipo': '9X7', 'vueltas': 6, 'peso_por_resorte': 28.0, 'longitud': 0.80},   #09-09-2026 se cambian/actualizan los pesos_por_resorte co forme a nueva 
+    {'tipo': '9X7', 'vueltas': 6.5, 'peso_por_resorte': 29.4, 'longitud': 0.80}, #lista CI SEP 4 2026. Anteriormente teni las listas de CI SEP 1 2026 y anteriores
+    {'tipo': '9X7', 'vueltas': 7, 'peso_por_resorte': 30.9, 'longitud': 0.80},
+    {'tipo': '9X7', 'vueltas': 7.5, 'peso_por_resorte': 32.4, 'longitud': 0.80},
+    {'tipo': '9X7', 'vueltas': 8, 'peso_por_resorte': 34, 'longitud': 0.80},
+    {'tipo': '9X7', 'vueltas': 8.5, 'peso_por_resorte': 35.7, 'longitud': 0.80},
+    {'tipo': '9X7', 'vueltas': 9, 'peso_por_resorte': 37.5, 'longitud': 0.80},
+    {'tipo': '9X7', 'vueltas': 9.5, 'peso_por_resorte': 39.4, 'longitud': 0.80},
 
 
-    {'tipo': '9X8', 'vueltas': 5.5, 'peso_por_resorte': 28.4, 'longitud': 0.64},
-    {'tipo': '9X8', 'vueltas': 6, 'peso_por_resorte': 29.8, 'longitud': 0.64},
-    {'tipo': '9X8', 'vueltas': 6.5, 'peso_por_resorte': 31.3, 'longitud': 0.64},
-    {'tipo': '9X8', 'vueltas': 7, 'peso_por_resorte': 32.9, 'longitud': 0.64},
-    {'tipo': '9X8', 'vueltas': 7.5, 'peso_por_resorte': 34.5, 'longitud': 0.64}, #se agrega la longitud de los resortes en centimetros.
-    {'tipo': '9X8', 'vueltas': 8, 'peso_por_resorte': 36.3, 'longitud': 0.64},
-    {'tipo': '9X8', 'vueltas': 8.5, 'peso_por_resorte': 38.1, 'longitud': 0.64},
-    {'tipo': '9X8', 'vueltas': 9, 'peso_por_resorte': 40, 'longitud': 0.64},
-    {'tipo': '9X8', 'vueltas': 9.5, 'peso_por_resorte': 42, 'longitud': 0.64},
-    {'tipo': '9X8', 'vueltas': 10, 'peso_por_resorte': 44.1, 'longitud': 0.64},
-    {'tipo': '9X8', 'vueltas': 10.5, 'peso_por_resorte': 46.3, 'longitud': 0.64},
-
-
-
-    {'tipo': '10X7', 'vueltas': 5.5, 'peso_por_resorte': 27.2, 'longitud': 1.02},
-    {'tipo': '10X7', 'vueltas': 6, 'peso_por_resorte': 28.6, 'longitud': 1.02}, #se agrega la longitud de los resortes en metros.
-    {'tipo': '10X7', 'vueltas': 6.5, 'peso_por_resorte': 30, 'longitud': 1.02},
-    {'tipo': '10X7', 'vueltas': 7, 'peso_por_resorte': 31.5, 'longitud': 1.02},
-    {'tipo': '10X7', 'vueltas': 7.5, 'peso_por_resorte': 33.1, 'longitud': 1.02},
-    {'tipo': '10X7', 'vueltas': 8, 'peso_por_resorte': 34.7, 'longitud': 1.02},
-    {'tipo': '10X7', 'vueltas': 8.5, 'peso_por_resorte': 36.5, 'longitud': 1.02},
-    {'tipo': '10X7', 'vueltas': 9, 'peso_por_resorte': 38.3, 'longitud': 1.02},
-    {'tipo': '10X7', 'vueltas': 9.5, 'peso_por_resorte': 40.2, 'longitud': 1.02},
+    {'tipo': '9X8', 'vueltas': 5.5, 'peso_por_resorte': 28.8, 'longitud': 0.64},
+    {'tipo': '9X8', 'vueltas': 6, 'peso_por_resorte': 30.3, 'longitud': 0.64},
+    {'tipo': '9X8', 'vueltas': 6.5, 'peso_por_resorte': 31.8, 'longitud': 0.64},
+    {'tipo': '9X8', 'vueltas': 7, 'peso_por_resorte': 33.4, 'longitud': 0.64},
+    {'tipo': '9X8', 'vueltas': 7.5, 'peso_por_resorte': 35.0, 'longitud': 0.64}, #se agrega la longitud de los resortes en metros.
+    {'tipo': '9X8', 'vueltas': 8, 'peso_por_resorte': 36.8, 'longitud': 0.64},
+    {'tipo': '9X8', 'vueltas': 8.5, 'peso_por_resorte': 38.6, 'longitud': 0.64},
+    {'tipo': '9X8', 'vueltas': 9, 'peso_por_resorte': 40.5, 'longitud': 0.64},
+    {'tipo': '9X8', 'vueltas': 9.5, 'peso_por_resorte': 42.6, 'longitud': 0.64},
+    {'tipo': '9X8', 'vueltas': 10, 'peso_por_resorte': 44.7, 'longitud': 0.64},
+    {'tipo': '9X8', 'vueltas': 10.5, 'peso_por_resorte': 46.9, 'longitud': 0.64},
 
 
 
-    {'tipo': '10X8', 'vueltas': 5.5, 'peso_por_resorte': 31.6, 'longitud': 0.74}, #se agrega la longitud de los resortes en centimetros.
-    {'tipo': '10X8', 'vueltas': 6, 'peso_por_resorte': 33.2, 'longitud': 0.74},
-    {'tipo': '10X8', 'vueltas': 6.5, 'peso_por_resorte': 34.9, 'longitud': 0.74},
-    {'tipo': '10X8', 'vueltas': 7, 'peso_por_resorte': 36.6, 'longitud': 0.74},
-    {'tipo': '10X8', 'vueltas': 7.5, 'peso_por_resorte': 38.4, 'longitud': 0.74},
-    {'tipo': '10X8', 'vueltas': 8, 'peso_por_resorte': 40.4, 'longitud': 0.74},
-    {'tipo': '10X8', 'vueltas': 8.5, 'peso_por_resorte': 42.4, 'longitud': 0.74},
-    {'tipo': '10X8', 'vueltas': 9, 'peso_por_resorte': 44.5, 'longitud': 0.74},
-    {'tipo': '10X8', 'vueltas': 9.5, 'peso_por_resorte': 46.7, 'longitud': 0.74},
-    {'tipo': '10X8', 'vueltas': 10, 'peso_por_resorte': 49.1, 'longitud': 0.74},
-    {'tipo': '10X8', 'vueltas': 10.5, 'peso_por_resorte': 51.5, 'longitud': 0.74},
+    {'tipo': '10X7', 'vueltas': 5.5, 'peso_por_resorte': 29.6, 'longitud': 1.02},
+    {'tipo': '10X7', 'vueltas': 6, 'peso_por_resorte': 31.1, 'longitud': 1.02}, #se agrega la longitud de los resortes en metros.
+    {'tipo': '10X7', 'vueltas': 6.5, 'peso_por_resorte': 32.6, 'longitud': 1.02},
+    {'tipo': '10X7', 'vueltas': 7, 'peso_por_resorte': 34.2, 'longitud': 1.02},
+    {'tipo': '10X7', 'vueltas': 7.5, 'peso_por_resorte': 36, 'longitud': 1.02},
+    {'tipo': '10X7', 'vueltas': 8, 'peso_por_resorte': 37.7, 'longitud': 1.02},
+    {'tipo': '10X7', 'vueltas': 8.5, 'peso_por_resorte': 39.6, 'longitud': 1.02},
+    {'tipo': '10X7', 'vueltas': 9, 'peso_por_resorte': 41.6, 'longitud': 1.02},
+    {'tipo': '10X7', 'vueltas': 9.5, 'peso_por_resorte': 43.7, 'longitud': 1.02},
 
 
 
-    {'tipo': '12X7', 'vueltas': 5.5, 'peso_por_resorte': 32.7, 'longitud': 0.69},
-    {'tipo': '12X7', 'vueltas': 6, 'peso_por_resorte': 34.3, 'longitud': 0.69},
-    {'tipo': '12X7', 'vueltas': 6.5, 'peso_por_resorte': 36, 'longitud': 0.69},
-    {'tipo': '12X7', 'vueltas': 7, 'peso_por_resorte': 37.8, 'longitud': 0.69},
-    {'tipo': '12X7', 'vueltas': 7.5, 'peso_por_resorte': 39.7, 'longitud': 0.69},
-    {'tipo': '12X7', 'vueltas': 8, 'peso_por_resorte': 41.7, 'longitud': 0.69},
-    {'tipo': '12X7', 'vueltas': 8.5, 'peso_por_resorte': 43.8, 'longitud': 0.69},
-    {'tipo': '12X7', 'vueltas': 9, 'peso_por_resorte': 45.9, 'longitud': 0.69},
-    {'tipo': '12X7', 'vueltas': 9.5, 'peso_por_resorte': 48.2, 'longitud': 0.69},#se agrega la longitud de los resortes en centimetros.
+    {'tipo': '10X8', 'vueltas': 5.5, 'peso_por_resorte': 32.0, 'longitud': 0.74}, #se agrega la longitud de los resortes en metros.
+    {'tipo': '10X8', 'vueltas': 6, 'peso_por_resorte': 33.6, 'longitud': 0.74},
+    {'tipo': '10X8', 'vueltas': 6.5, 'peso_por_resorte': 35.3, 'longitud': 0.74},
+    {'tipo': '10X8', 'vueltas': 7, 'peso_por_resorte': 37.0, 'longitud': 0.74},
+    {'tipo': '10X8', 'vueltas': 7.5, 'peso_por_resorte': 38.9, 'longitud': 0.74},
+    {'tipo': '10X8', 'vueltas': 8, 'peso_por_resorte': 40.8, 'longitud': 0.74},
+    {'tipo': '10X8', 'vueltas': 8.5, 'peso_por_resorte': 42.9, 'longitud': 0.74},
+    {'tipo': '10X8', 'vueltas': 9, 'peso_por_resorte': 45.0, 'longitud': 0.74},
+    {'tipo': '10X8', 'vueltas': 9.5, 'peso_por_resorte': 47.3, 'longitud': 0.74},
+    {'tipo': '10X8', 'vueltas': 10, 'peso_por_resorte': 49.6, 'longitud': 0.74},
+    {'tipo': '10X8', 'vueltas': 10.5, 'peso_por_resorte': 52.1, 'longitud': 0.74},
 
+
+
+    {'tipo': '12X7', 'vueltas': 5.5, 'peso_por_resorte': 35.1, 'longitud': 0.69},
+    {'tipo': '12X7', 'vueltas': 6, 'peso_por_resorte': 36.9, 'longitud': 0.69},
+    {'tipo': '12X7', 'vueltas': 6.5, 'peso_por_resorte': 38.7, 'longitud': 0.69},
+    {'tipo': '12X7', 'vueltas': 7, 'peso_por_resorte': 40.7, 'longitud': 0.69},
+    {'tipo': '12X7', 'vueltas': 7.5, 'peso_por_resorte': 42.7, 'longitud': 0.69},
+    {'tipo': '12X7', 'vueltas': 8, 'peso_por_resorte': 44.8, 'longitud': 0.69},
+    {'tipo': '12X7', 'vueltas': 8.5, 'peso_por_resorte': 47.1, 'longitud': 0.69},
+    {'tipo': '12X7', 'vueltas': 9, 'peso_por_resorte': 49.4, 'longitud': 0.69},
+    {'tipo': '12X7', 'vueltas': 9.5, 'peso_por_resorte': 51.9, 'longitud': 0.69},#se agrega la longitud de los resortes en metros.
+    #pausa para continuar con ajuste de poeso 12X7
 
  
     {'tipo': '12X8', 'vueltas': 5.5, 'peso_por_resorte': 38, 'longitud': 0.86},
     {'tipo': '12X8', 'vueltas': 6, 'peso_por_resorte': 39.9, 'longitud': 0.86},
     {'tipo': '12X8', 'vueltas': 6.5, 'peso_por_resorte': 41.9, 'longitud': 0.86},
-    {'tipo': '12X8', 'vueltas': 7, 'peso_por_resorte': 43.9, 'longitud': 0.86},
-    {'tipo': '12X8', 'vueltas': 7.5, 'peso_por_resorte': 46.1, 'longitud': 0.86},
-    {'tipo': '12X8', 'vueltas': 8, 'peso_por_resorte': 48.4, 'longitud': 0.86},
+    {'tipo': '12X8', 'vueltas': 7, 'peso_por_resorte': 44.0, 'longitud': 0.86},
+    {'tipo': '12X8', 'vueltas': 7.5, 'peso_por_resorte': 46.2, 'longitud': 0.86},
+    {'tipo': '12X8', 'vueltas': 8, 'peso_por_resorte': 48.5, 'longitud': 0.86},
     {'tipo': '12X8', 'vueltas': 8.5, 'peso_por_resorte': 50.9, 'longitud': 0.86},
-    {'tipo': '12X8', 'vueltas': 9, 'peso_por_resorte': 53.4, 'longitud': 0.86},
+    {'tipo': '12X8', 'vueltas': 9, 'peso_por_resorte': 53.5, 'longitud': 0.86},
     {'tipo': '12X8', 'vueltas': 9.5, 'peso_por_resorte': 56.1, 'longitud': 0.86},
     {'tipo': '12X8', 'vueltas': 10, 'peso_por_resorte': 58.9, 'longitud': 0.86},
-    {'tipo': '12X8', 'vueltas': 10.5, 'peso_por_resorte': 61.8, 'longitud': 0.86},
+    {'tipo': '12X8', 'vueltas': 10.5, 'peso_por_resorte': 61.9, 'longitud': 0.86},
 
 
 
-    {'tipo': '14X7', 'vueltas': 5.5, 'peso_por_resorte': 38.1, 'longitud': 0.60}, #se agrega la longitud de los resortes en centimetrosb.
-    {'tipo': '14X7', 'vueltas': 6, 'peso_por_resorte': 40, 'longitud': 0.60},
-    {'tipo': '14X7', 'vueltas': 6.5, 'peso_por_resorte': 42, 'longitud': 0.60},
-    {'tipo': '14X7', 'vueltas': 7, 'peso_por_resorte': 44.1, 'longitud': 0.60},
-    {'tipo': '14X7', 'vueltas': 7.5, 'peso_por_resorte': 46.3, 'longitud': 0.60},
-    {'tipo': '14X7', 'vueltas': 8, 'peso_por_resorte': 48.6, 'longitud': 0.60},
-    {'tipo': '14X7', 'vueltas': 8.5, 'peso_por_resorte': 51, 'longitud': 0.60},
-    {'tipo': '14X7', 'vueltas': 9, 'peso_por_resorte': 53.6, 'longitud': 0.60},
-    {'tipo': '14X7', 'vueltas': 9.5, 'peso_por_resorte': 56.3, 'longitud': 0.60},
+    {'tipo': '14X7', 'vueltas': 5.5, 'peso_por_resorte': 40.7, 'longitud': 0.60}, #se agrega la longitud de los resortes en metros.
+    {'tipo': '14X7', 'vueltas': 6, 'peso_por_resorte': 42.7, 'longitud': 0.60},
+    {'tipo': '14X7', 'vueltas': 6.5, 'peso_por_resorte': 44.9, 'longitud': 0.60},
+    {'tipo': '14X7', 'vueltas': 7, 'peso_por_resorte': 47.1, 'longitud': 0.60},
+    {'tipo': '14X7', 'vueltas': 7.5, 'peso_por_resorte': 49.5, 'longitud': 0.60},
+    {'tipo': '14X7', 'vueltas': 8, 'peso_por_resorte': 51.9, 'longitud': 0.60},
+    {'tipo': '14X7', 'vueltas': 8.5, 'peso_por_resorte': 54.5, 'longitud': 0.60},
+    {'tipo': '14X7', 'vueltas': 9, 'peso_por_resorte': 57.2, 'longitud': 0.60},
+    {'tipo': '14X7', 'vueltas': 9.5, 'peso_por_resorte': 60.1, 'longitud': 0.60},
 
 
 
-   
-    # {'tipo': '14X8', 'vueltas': 5.5, 'peso_por_resorte': 39.5},
-    # {'tipo': '14X8', 'vueltas': 6, 'peso_por_resorte': 41.5},
-    # {'tipo': '14X8', 'vueltas': 6.5, 'peso_por_resorte': 43.6},
-    # {'tipo': '14X8', 'vueltas': 7, 'peso_por_resorte': 45.8},
-    # {'tipo': '14X8', 'vueltas': 7.5, 'peso_por_resorte': 48.1},
-    # {'tipo': '14X8', 'vueltas': 8, 'peso_por_resorte': 50.5},
-    # {'tipo': '14X8', 'vueltas': 8.5, 'peso_por_resorte': 53},
-    # {'tipo': '14X8', 'vueltas': 9, 'peso_por_resorte': 55.7},
-    # {'tipo': '14X8', 'vueltas': 9.5, 'peso_por_resorte': 58.4},
-
-    {'tipo': '14X8', 'vueltas': 5.5, 'peso_por_resorte': 44.3, 'longitud': 0.91},
-    {'tipo': '14X8', 'vueltas': 6, 'peso_por_resorte': 46.5, 'longitud': 0.91},
-    {'tipo': '14X8', 'vueltas': 6.5, 'peso_por_resorte': 48.8, 'longitud': 0.91},
-    {'tipo': '14X8', 'vueltas': 7, 'peso_por_resorte': 51.3, 'longitud': 0.91},
-    {'tipo': '14X8', 'vueltas': 7.5, 'peso_por_resorte': 53.8, 'longitud': 0.91},
-    {'tipo': '14X8', 'vueltas': 8, 'peso_por_resorte': 56.5, 'longitud': 0.91},
-    {'tipo': '14X8', 'vueltas': 8.5, 'peso_por_resorte': 59.3, 'longitud': 0.91},
-    {'tipo': '14X8', 'vueltas': 9, 'peso_por_resorte': 62.3, 'longitud': 0.91},
-    {'tipo': '14X8', 'vueltas': 9.5, 'peso_por_resorte': 65.4, 'longitud': 0.91},
-    {'tipo': '14X8', 'vueltas': 10, 'peso_por_resorte': 68.7, 'longitud': 0.91},
-    {'tipo': '14X8', 'vueltas': 10.5, 'peso_por_resorte': 72.1, 'longitud': 0.91},
+    {'tipo': '14X8', 'vueltas': 5.5, 'peso_por_resorte': 44.0, 'longitud': 0.91},
+    {'tipo': '14X8', 'vueltas': 6, 'peso_por_resorte': 46.2, 'longitud': 0.91},
+    {'tipo': '14X8', 'vueltas': 6.5, 'peso_por_resorte': 48.5, 'longitud': 0.91},
+    {'tipo': '14X8', 'vueltas': 7, 'peso_por_resorte': 50.9, 'longitud': 0.91},
+    {'tipo': '14X8', 'vueltas': 7.5, 'peso_por_resorte': 53.5, 'longitud': 0.91},
+    {'tipo': '14X8', 'vueltas': 8, 'peso_por_resorte': 56.2, 'longitud': 0.91},
+    {'tipo': '14X8', 'vueltas': 8.5, 'peso_por_resorte': 59.0, 'longitud': 0.91},
+    {'tipo': '14X8', 'vueltas': 9, 'peso_por_resorte': 61.9, 'longitud': 0.91},
+    {'tipo': '14X8', 'vueltas': 9.5, 'peso_por_resorte': 65.0, 'longitud': 0.91},
+    {'tipo': '14X8', 'vueltas': 10, 'peso_por_resorte': 68.3, 'longitud': 0.91},
+    {'tipo': '14X8', 'vueltas': 10.5, 'peso_por_resorte': 71.7, 'longitud': 0.91},
 
 
    
-    {'tipo': '16X7', 'vueltas': 5.5, 'peso_por_resorte': 43.5, 'longitud': 0.78},
-    {'tipo': '16X7', 'vueltas': 6, 'peso_por_resorte': 45.7, 'longitud': 0.78},
-    {'tipo': '16X7', 'vueltas': 6.5, 'peso_por_resorte': 48, 'longitud': 0.78},
-    {'tipo': '16X7', 'vueltas': 7, 'peso_por_resorte': 50.4, 'longitud': 0.78},
-    {'tipo': '16X7', 'vueltas': 7.5, 'peso_por_resorte': 52.9, 'longitud': 0.78},
-    {'tipo': '16X7', 'vueltas': 8, 'peso_por_resorte': 55.6, 'longitud': 0.78},
-    {'tipo': '16X7', 'vueltas': 8.5, 'peso_por_resorte': 58.3, 'longitud': 0.78},
-    {'tipo': '16X7', 'vueltas': 9, 'peso_por_resorte': 61.3, 'longitud': 0.78},
-    {'tipo': '16X7', 'vueltas': 9.5, 'peso_por_resorte': 64.3, 'longitud': 0.78},
+    {'tipo': '16X7', 'vueltas': 5.5, 'peso_por_resorte': 46.0, 'longitud': 0.78},
+    {'tipo': '16X7', 'vueltas': 6, 'peso_por_resorte': 48.3, 'longitud': 0.78},
+    {'tipo': '16X7', 'vueltas': 6.5, 'peso_por_resorte': 50.8, 'longitud': 0.78},
+    {'tipo': '16X7', 'vueltas': 7, 'peso_por_resorte': 53.3, 'longitud': 0.78},
+    {'tipo': '16X7', 'vueltas': 7.5, 'peso_por_resorte': 56.0, 'longitud': 0.78},
+    {'tipo': '16X7', 'vueltas': 8, 'peso_por_resorte': 58.8, 'longitud': 0.78},
+    {'tipo': '16X7', 'vueltas': 8.5, 'peso_por_resorte': 61.7, 'longitud': 0.78},
+    {'tipo': '16X7', 'vueltas': 9, 'peso_por_resorte': 64.8, 'longitud': 0.78},
+    {'tipo': '16X7', 'vueltas': 9.5, 'peso_por_resorte': 68.0, 'longitud': 0.78},
 
 
    
-    {'tipo': '16X8', 'vueltas': 5.5, 'peso_por_resorte': 50.6, 'longitud': 1.13},
-    {'tipo': '16X8', 'vueltas': 6, 'peso_por_resorte': 53.1, 'longitud': 1.13},
-    {'tipo': '16X8', 'vueltas': 6.5, 'peso_por_resorte': 55.8, 'longitud': 1.13},
-    {'tipo': '16X8', 'vueltas': 7, 'peso_por_resorte': 58.6, 'longitud': 1.13},
-    {'tipo': '16X8', 'vueltas': 7.5, 'peso_por_resorte': 61.5, 'longitud': 1.13},
-    {'tipo': '16X8', 'vueltas': 8, 'peso_por_resorte': 64.6, 'longitud': 1.13},
-    {'tipo': '16X8', 'vueltas': 8.5, 'peso_por_resorte': 67.8, 'longitud': 1.13},
-    {'tipo': '16X8', 'vueltas': 9, 'peso_por_resorte': 71.2, 'longitud': 1.13},
-    {'tipo': '16X8', 'vueltas': 9.5, 'peso_por_resorte': 74.8, 'longitud': 1.13},
-    {'tipo': '16X8', 'vueltas': 10, 'peso_por_resorte': 78.5, 'longitud': 1.13},
-    {'tipo': '16X8', 'vueltas': 10.5, 'peso_por_resorte': 82.4, 'longitud': 1.13},
+    {'tipo': '16X8', 'vueltas': 5.5, 'peso_por_resorte': 49.8, 'longitud': 1.13},
+    {'tipo': '16X8', 'vueltas': 6, 'peso_por_resorte': 52.3, 'longitud': 1.13},
+    {'tipo': '16X8', 'vueltas': 6.5, 'peso_por_resorte': 54.9, 'longitud': 1.13},
+    {'tipo': '16X8', 'vueltas': 7, 'peso_por_resorte': 57.6, 'longitud': 1.13},
+    {'tipo': '16X8', 'vueltas': 7.5, 'peso_por_resorte': 60.5, 'longitud': 1.13},
+    {'tipo': '16X8', 'vueltas': 8, 'peso_por_resorte': 63.5, 'longitud': 1.13},
+    {'tipo': '16X8', 'vueltas': 8.5, 'peso_por_resorte': 66.7, 'longitud': 1.13},
+    {'tipo': '16X8', 'vueltas': 9, 'peso_por_resorte': 70.0, 'longitud': 1.13},
+    {'tipo': '16X8', 'vueltas': 9.5, 'peso_por_resorte': 73.5, 'longitud': 1.13},
+    {'tipo': '16X8', 'vueltas': 10, 'peso_por_resorte': 77.2, 'longitud': 1.13},
+    {'tipo': '16X8', 'vueltas': 10.5, 'peso_por_resorte': 81.1, 'longitud': 1.13},
 
 
  
-    {'tipo': '18X7', 'vueltas': 5.5, 'peso_por_resorte': 48.9, 'longitud': 0.80},
-    {'tipo': '18X7', 'vueltas': 6, 'peso_por_resorte': 51.3, 'longitud': 0.80},
-    {'tipo': '18X7', 'vueltas': 6.5, 'peso_por_resorte': 53.9, 'longitud': 0.80},
-    {'tipo': '18X7', 'vueltas': 7, 'peso_por_resorte': 56.6, 'longitud': 0.80},
-    {'tipo': '18X7', 'vueltas': 7.5, 'peso_por_resorte': 59.4, 'longitud': 0.80},
-    {'tipo': '18X7', 'vueltas': 8, 'peso_por_resorte': 62.4, 'longitud': 0.80},
-    {'tipo': '18X7', 'vueltas': 8.5, 'peso_por_resorte': 65.5, 'longitud': 0.80},
-    {'tipo': '18X7', 'vueltas': 9, 'peso_por_resorte': 68.8, 'longitud': 0.80},
-    {'tipo': '18X7', 'vueltas': 9.5, 'peso_por_resorte': 72.2, 'longitud': 0.80},
+    {'tipo': '18X7', 'vueltas': 5.5, 'peso_por_resorte': 51.5, 'longitud': 0.80},
+    {'tipo': '18X7', 'vueltas': 6, 'peso_por_resorte': 54.1, 'longitud': 0.80},
+    {'tipo': '18X7', 'vueltas': 6.5, 'peso_por_resorte': 56.8, 'longitud': 0.80},
+    {'tipo': '18X7', 'vueltas': 7, 'peso_por_resorte': 59.6, 'longitud': 0.80},
+    {'tipo': '18X7', 'vueltas': 7.5, 'peso_por_resorte': 62.6, 'longitud': 0.80},
+    {'tipo': '18X7', 'vueltas': 8, 'peso_por_resorte': 65.7, 'longitud': 0.80},
+    {'tipo': '18X7', 'vueltas': 8.5, 'peso_por_resorte': 69.0, 'longitud': 0.80},
+    {'tipo': '18X7', 'vueltas': 9, 'peso_por_resorte': 72.5, 'longitud': 0.80},
+    {'tipo': '18X7', 'vueltas': 9.5, 'peso_por_resorte': 76.1, 'longitud': 0.80},
 
 
 
 
-    {'tipo': '18X8', 'vueltas': 5.5, 'peso_por_resorte': 56.8, 'longitud': 1.02},
-    {'tipo': '18X8', 'vueltas': 6, 'peso_por_resorte': 59.7, 'longitud': 1.02},
-    {'tipo': '18X8', 'vueltas': 6.5, 'peso_por_resorte': 62.7, 'longitud': 1.02},
-    {'tipo': '18X8', 'vueltas': 7, 'peso_por_resorte': 65.8, 'longitud': 1.02},
-    {'tipo': '18X8', 'vueltas': 7.5, 'peso_por_resorte': 69.1, 'longitud': 1.02},
-    {'tipo': '18X8', 'vueltas': 8, 'peso_por_resorte': 72.5, 'longitud': 1.02},
-    {'tipo': '18X8', 'vueltas': 8.5, 'peso_por_resorte': 76.2, 'longitud': 1.02},
-    {'tipo': '18X8', 'vueltas': 9, 'peso_por_resorte': 80, 'longitud': 1.02},
-    {'tipo': '18X8', 'vueltas': 9.5, 'peso_por_resorte': 84, 'longitud': 1.02},
-    {'tipo': '18X8', 'vueltas': 10, 'peso_por_resorte': 88.2, 'longitud': 1.02},
-    {'tipo': '18X8', 'vueltas': 10.5, 'peso_por_resorte': 92.6, 'longitud': 1.02},
-
-
-   
-    {'tipo': '20X7', 'vueltas': 5.5, 'peso_por_resorte': 53.6, 'longitud': 0.84},
-    {'tipo': '20X7', 'vueltas': 6, 'peso_por_resorte': 56.3, 'longitud': 0.84},
-    {'tipo': '20X7', 'vueltas': 6.5, 'peso_por_resorte': 59.1, 'longitud': 0.84},
-    {'tipo': '20X7', 'vueltas': 7, 'peso_por_resorte': 62.1, 'longitud': 0.84},
-    {'tipo': '20X7', 'vueltas': 7.5, 'peso_por_resorte': 65.2, 'longitud': 0.84},
-    {'tipo': '20X7', 'vueltas': 8, 'peso_por_resorte': 68.4, 'longitud': 0.84},
-    {'tipo': '20X7', 'vueltas': 8.5, 'peso_por_resorte': 71.8, 'longitud': 0.84},
-    {'tipo': '20X7', 'vueltas': 9, 'peso_por_resorte': 75.4, 'longitud': 0.84},
-    {'tipo': '20X7', 'vueltas': 9.5, 'peso_por_resorte': 79.2, 'longitud': 0.84},
+    {'tipo': '18X8', 'vueltas': 5.5, 'peso_por_resorte': 55.7, 'longitud': 1.02},
+    {'tipo': '18X8', 'vueltas': 6, 'peso_por_resorte': 58.5, 'longitud': 1.02},
+    {'tipo': '18X8', 'vueltas': 6.5, 'peso_por_resorte': 61.4, 'longitud': 1.02},
+    {'tipo': '18X8', 'vueltas': 7, 'peso_por_resorte': 64.5, 'longitud': 1.02},
+    {'tipo': '18X8', 'vueltas': 7.5, 'peso_por_resorte': 67.7, 'longitud': 1.02},
+    {'tipo': '18X8', 'vueltas': 8, 'peso_por_resorte': 71.1, 'longitud': 1.02},
+    {'tipo': '18X8', 'vueltas': 8.5, 'peso_por_resorte': 74.6, 'longitud': 1.02},
+    {'tipo': '18X8', 'vueltas': 9, 'peso_por_resorte': 78.4, 'longitud': 1.02},
+    {'tipo': '18X8', 'vueltas': 9.5, 'peso_por_resorte': 82.3, 'longitud': 1.02},
+    {'tipo': '18X8', 'vueltas': 10, 'peso_por_resorte': 86.4, 'longitud': 1.02},
+    {'tipo': '18X8', 'vueltas': 10.5, 'peso_por_resorte': 90.7, 'longitud': 1.02},
 
 
    
-    {'tipo': '20X8', 'vueltas': 5.5, 'peso_por_resorte': 62.3, 'longitud': 0.89},
-    {'tipo': '20X8', 'vueltas': 6, 'peso_por_resorte': 65.4, 'longitud': 0.89},
-    {'tipo': '20X8', 'vueltas': 6.5, 'peso_por_resorte': 68.7, 'longitud': 0.89},
-    {'tipo': '20X8', 'vueltas': 7, 'peso_por_resorte': 72.2, 'longitud': 0.89},
-    {'tipo': '20X8', 'vueltas': 7.5, 'peso_por_resorte': 75.8, 'longitud': 0.89},
-    {'tipo': '20X8', 'vueltas': 8, 'peso_por_resorte': 79.6, 'longitud': 0.89},
-    {'tipo': '20X8', 'vueltas': 8.5, 'peso_por_resorte': 83.5, 'longitud': 0.89},
-    {'tipo': '20X8', 'vueltas': 9, 'peso_por_resorte': 87.7, 'longitud': 0.89},
-    {'tipo': '20X8', 'vueltas': 9.5, 'peso_por_resorte': 92.1, 'longitud': 0.89},
-    {'tipo': '20X8', 'vueltas': 10, 'peso_por_resorte': 96.7, 'longitud': 0.89},
-    {'tipo': '20X8', 'vueltas': 10.5, 'peso_por_resorte': 101.5, 'longitud': 0.89},
-
-
-
-    {'tipo': '24X7', 'vueltas': 5.5, 'peso_por_resorte': 65.3, 'longitud': 0.83},
-    {'tipo': '24X7', 'vueltas': 6, 'peso_por_resorte': 68.6, 'longitud': 0.83},
-    {'tipo': '24X7', 'vueltas': 6.5, 'peso_por_resorte': 72, 'longitud': 0.83},
-    {'tipo': '24X7', 'vueltas': 7, 'peso_por_resorte': 75.6, 'longitud': 0.83},
-    {'tipo': '24X7', 'vueltas': 7.5, 'peso_por_resorte': 79.4, 'longitud': 0.83},
-    {'tipo': '24X7', 'vueltas': 8, 'peso_por_resorte': 83.3, 'longitud': 0.83},
-    {'tipo': '24X7', 'vueltas': 8.5, 'peso_por_resorte': 87.5, 'longitud': 0.83},
-    {'tipo': '24X7', 'vueltas': 9, 'peso_por_resorte': 91.9, 'longitud': 0.83},
-    {'tipo': '24X7', 'vueltas': 9.5, 'peso_por_resorte': 96.5, 'longitud': 0.83},
+    {'tipo': '20X7', 'vueltas': 5.5, 'peso_por_resorte': 56.9, 'longitud': 0.84},
+    {'tipo': '20X7', 'vueltas': 6, 'peso_por_resorte': 59.8, 'longitud': 0.84},
+    {'tipo': '20X7', 'vueltas': 6.5, 'peso_por_resorte': 62.8, 'longitud': 0.84},
+    {'tipo': '20X7', 'vueltas': 7, 'peso_por_resorte': 65.9, 'longitud': 0.84},
+    {'tipo': '20X7', 'vueltas': 7.5, 'peso_por_resorte': 69.2, 'longitud': 0.84},
+    {'tipo': '20X7', 'vueltas': 8, 'peso_por_resorte': 72.7, 'longitud': 0.84},
+    {'tipo': '20X7', 'vueltas': 8.5, 'peso_por_resorte': 76.3, 'longitud': 0.84},
+    {'tipo': '20X7', 'vueltas': 9, 'peso_por_resorte': 80.1, 'longitud': 0.84},
+    {'tipo': '20X7', 'vueltas': 9.5, 'peso_por_resorte': 84.1, 'longitud': 0.84},
 
 
    
-    {'tipo': '24X8', 'vueltas': 5.5, 'peso_por_resorte': 75.9, 'longitud': 1.07},
-    {'tipo': '24X8', 'vueltas': 6, 'peso_por_resorte': 79.7, 'longitud': 1.07},
-    {'tipo': '24X8', 'vueltas': 6.5, 'peso_por_resorte': 83.7, 'longitud': 1.07},
-    {'tipo': '24X8', 'vueltas': 7, 'peso_por_resorte': 87.9, 'longitud': 1.07},
-    {'tipo': '24X8', 'vueltas': 7.5, 'peso_por_resorte': 92.3, 'longitud': 1.07},
-    {'tipo': '24X8', 'vueltas': 8, 'peso_por_resorte': 96.9, 'longitud': 1.07},
-    {'tipo': '24X8', 'vueltas': 8.5, 'peso_por_resorte': 101.7, 'longitud': 1.07},
-    {'tipo': '24X8', 'vueltas': 9, 'peso_por_resorte': 106.8, 'longitud': 1.07},
-    {'tipo': '24X8', 'vueltas': 9.5, 'peso_por_resorte': 112.2, 'longitud': 1.07},
-    {'tipo': '24X8', 'vueltas': 10, 'peso_por_resorte': 117.8, 'longitud': 1.07},
-    {'tipo': '24X8', 'vueltas': 10.5, 'peso_por_resorte': 123.7, 'longitud': 1.07},
+    {'tipo': '20X8', 'vueltas': 5.5, 'peso_por_resorte': 61.5, 'longitud': 0.89},
+    {'tipo': '20X8', 'vueltas': 6, 'peso_por_resorte': 64.6, 'longitud': 0.89},
+    {'tipo': '20X8', 'vueltas': 6.5, 'peso_por_resorte': 67.9, 'longitud': 0.89},
+    {'tipo': '20X8', 'vueltas': 7, 'peso_por_resorte': 71.2, 'longitud': 0.89},
+    {'tipo': '20X8', 'vueltas': 7.5, 'peso_por_resorte': 74.8, 'longitud': 0.89},
+    {'tipo': '20X8', 'vueltas': 8, 'peso_por_resorte': 78.5, 'longitud': 0.89},
+    {'tipo': '20X8', 'vueltas': 8.5, 'peso_por_resorte': 82.5, 'longitud': 0.89},
+    {'tipo': '20X8', 'vueltas': 9, 'peso_por_resorte': 86.6, 'longitud': 0.89},
+    {'tipo': '20X8', 'vueltas': 9.5, 'peso_por_resorte': 90.9, 'longitud': 0.89},
+    {'tipo': '20X8', 'vueltas': 10, 'peso_por_resorte': 95.5, 'longitud': 0.89},
+    {'tipo': '20X8', 'vueltas': 10.5, 'peso_por_resorte': 100.3, 'longitud': 0.89},
+
+
+
+    {'tipo': '24X7', 'vueltas': 5.5, 'peso_por_resorte': 67.9, 'longitud': 0.83},
+    {'tipo': '24X7', 'vueltas': 6, 'peso_por_resorte': 71.3, 'longitud': 0.83},
+    {'tipo': '24X7', 'vueltas': 6.5, 'peso_por_resorte': 74.8, 'longitud': 0.83},
+    {'tipo': '24X7', 'vueltas': 7, 'peso_por_resorte': 78.6, 'longitud': 0.83},
+    {'tipo': '24X7', 'vueltas': 7.5, 'peso_por_resorte': 82.5, 'longitud': 0.83},
+    {'tipo': '24X7', 'vueltas': 8, 'peso_por_resorte': 86.6, 'longitud': 0.83},
+    {'tipo': '24X7', 'vueltas': 8.5, 'peso_por_resorte': 90.9, 'longitud': 0.83},
+    {'tipo': '24X7', 'vueltas': 9, 'peso_por_resorte': 95.5, 'longitud': 0.83},
+    {'tipo': '24X7', 'vueltas': 9.5, 'peso_por_resorte': 100.3, 'longitud': 0.83},
 
 
    
-    {'tipo': '28X7', 'vueltas': 5.5, 'peso_por_resorte': 76.2, 'longitud': 1.19},
-    {'tipo': '28X7', 'vueltas': 6, 'peso_por_resorte': 80.0, 'longitud': 1.19},
-    {'tipo': '28X7', 'vueltas': 6.5, 'peso_por_resorte': 84.0, 'longitud': 1.19},
-    {'tipo': '28X7', 'vueltas': 7, 'peso_por_resorte': 88.2, 'longitud': 1.19},
-    {'tipo': '28X7', 'vueltas': 7.5, 'peso_por_resorte': 92.6, 'longitud': 1.19},
-    {'tipo': '28X7', 'vueltas': 8, 'peso_por_resorte': 97.2, 'longitud': 1.19},
-    {'tipo': '28X7', 'vueltas': 8.5, 'peso_por_resorte': 102.1, 'longitud': 1.19},
-    {'tipo': '28X7', 'vueltas': 9, 'peso_por_resorte': 107.2, 'longitud': 1.19},
-    {'tipo': '28X7', 'vueltas': 9.5, 'peso_por_resorte': 112.6, 'longitud': 1.19},
+    {'tipo': '24X8', 'vueltas': 5.5, 'peso_por_resorte': 73.3, 'longitud': 1.07},
+    {'tipo': '24X8', 'vueltas': 6, 'peso_por_resorte': 77.0, 'longitud': 1.07},
+    {'tipo': '24X8', 'vueltas': 6.5, 'peso_por_resorte': 80.8, 'longitud': 1.07},
+    {'tipo': '24X8', 'vueltas': 7, 'peso_por_resorte': 84.9, 'longitud': 1.07},
+    {'tipo': '24X8', 'vueltas': 7.5, 'peso_por_resorte': 89.1, 'longitud': 1.07},
+    {'tipo': '24X8', 'vueltas': 8, 'peso_por_resorte': 93.6, 'longitud': 1.07},
+    {'tipo': '24X8', 'vueltas': 8.5, 'peso_por_resorte': 98.3, 'longitud': 1.07},
+    {'tipo': '24X8', 'vueltas': 9, 'peso_por_resorte': 103.2, 'longitud': 1.07},
+    {'tipo': '24X8', 'vueltas': 9.5, 'peso_por_resorte': 108.3, 'longitud': 1.07},
+    {'tipo': '24X8', 'vueltas': 10, 'peso_por_resorte': 113.7, 'longitud': 1.07},
+    {'tipo': '24X8', 'vueltas': 10.5, 'peso_por_resorte': 119.4, 'longitud': 1.07},
+
+
+   
+    {'tipo': '28X7', 'vueltas': 5.5, 'peso_por_resorte': 83.1, 'longitud': 1.19},
+    {'tipo': '28X7', 'vueltas': 6, 'peso_por_resorte': 87.2, 'longitud': 1.19},
+    {'tipo': '28X7', 'vueltas': 6.5, 'peso_por_resorte': 91.6, 'longitud': 1.19},
+    {'tipo': '28X7', 'vueltas': 7, 'peso_por_resorte': 96.2, 'longitud': 1.19},
+    {'tipo': '28X7', 'vueltas': 7.5, 'peso_por_resorte': 101.0, 'longitud': 1.19},
+    {'tipo': '28X7', 'vueltas': 8, 'peso_por_resorte': 106.0, 'longitud': 1.19},
+    {'tipo': '28X7', 'vueltas': 8.5, 'peso_por_resorte': 111.3, 'longitud': 1.19},
+    {'tipo': '28X7', 'vueltas': 9, 'peso_por_resorte': 116.9, 'longitud': 1.19},
+    {'tipo': '28X7', 'vueltas': 9.5, 'peso_por_resorte': 122.7, 'longitud': 1.19},
 
 
 
-    {'tipo': '28X8', 'vueltas': 5.5, 'peso_por_resorte': 88.6, 'longitud': 1.55},
-    {'tipo': '28X8', 'vueltas': 6, 'peso_por_resorte': 93.0, 'longitud': 1.55},
-    {'tipo': '28X8', 'vueltas': 6.5, 'peso_por_resorte': 97.7, 'longitud': 1.55},
-    {'tipo': '28X8', 'vueltas': 7, 'peso_por_resorte': 102.5, 'longitud': 1.55},
-    {'tipo': '28X8', 'vueltas': 7.5, 'peso_por_resorte': 107.7, 'longitud': 1.55},
-    {'tipo': '28X8', 'vueltas': 8, 'peso_por_resorte': 113.0, 'longitud': 1.55},
-    {'tipo': '28X8', 'vueltas': 8.5, 'peso_por_resorte': 118.7, 'longitud': 1.55},
-    {'tipo': '28X8', 'vueltas': 9, 'peso_por_resorte': 124.6, 'longitud': 1.55},
-    {'tipo': '28X8', 'vueltas': 9.5, 'peso_por_resorte': 130.9, 'longitud': 1.55},
-    {'tipo': '28X8', 'vueltas': 10, 'peso_por_resorte': 137.4, 'longitud': 1.55},
-    {'tipo': '28X8', 'vueltas': 10.5, 'peso_por_resorte': 144.3, 'longitud': 1.55},
+    {'tipo': '28X8', 'vueltas': 5.5, 'peso_por_resorte': 89.8, 'longitud': 1.55},
+    {'tipo': '28X8', 'vueltas': 6, 'peso_por_resorte': 94.3, 'longitud': 1.55},
+    {'tipo': '28X8', 'vueltas': 6.5, 'peso_por_resorte': 99.0, 'longitud': 1.55},
+    {'tipo': '28X8', 'vueltas': 7, 'peso_por_resorte': 104.0, 'longitud': 1.55},
+    {'tipo': '28X8', 'vueltas': 7.5, 'peso_por_resorte': 109.2, 'longitud': 1.55},
+    {'tipo': '28X8', 'vueltas': 8, 'peso_por_resorte': 114.6, 'longitud': 1.55},
+    {'tipo': '28X8', 'vueltas': 8.5, 'peso_por_resorte': 120.3, 'longitud': 1.55},
+    {'tipo': '28X8', 'vueltas': 9, 'peso_por_resorte': 126.4, 'longitud': 1.55},
+    {'tipo': '28X8', 'vueltas': 9.5, 'peso_por_resorte': 132.7, 'longitud': 1.55},
+    {'tipo': '28X8', 'vueltas': 10, 'peso_por_resorte': 139.3, 'longitud': 1.55},
+    {'tipo': '28X8', 'vueltas': 10.5, 'peso_por_resorte': 146.3, 'longitud': 1.55},
 
 ]
 
@@ -629,5 +618,3 @@ def imprimir_ticket():
         altura=altura,
         resortes=resortes_ticket
     )
-
-

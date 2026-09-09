@@ -47,8 +47,8 @@ def calcular_peso_paneles(paneles, ancho):
 # saber cuántos paneles de cada tipo lleva el portón (paneles) y para elegir el
 # kit de herraje (peso_herrajes) — solo cambia cómo se pesa el panel en sí.
 PESO_LINEAL_PANEL = {
-    '46cm': 4.8,     # kg por metro lineal de ancho
-    '53cm': 5.225,   # kg por metro lineal de ancho
+    '46cm': 4.89,     # kg por metro lineal de ancho --- anteriormente tenia: 5.225 hasta el 09-09-2026
+    '53cm': 5.33,   # kg por metro lineal de ancho  --- anteriormente tenia: 5.225 hasta el 09-09-2026
 }
 
 def calcular_peso_paneles_real(paneles, ancho):

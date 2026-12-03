@@ -221,6 +221,18 @@
             line-height: 1.6;
         }
 
+        /* Antepecho dentro de "Detalle de los Paneles" (pieza fija, solo informativa) */
+        .antepecho-detalle {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.45);
+        }
+        .antepecho-nota {
+            font-size: 12px;
+            color: #d6e4f5;
+            margin-top: 2px;
+        }
+
 
 
         .card-panel {
@@ -777,6 +789,16 @@ function actualizar() {
     // 👉 PANEL (esto faltaba)
     detalles.innerHTML = "{{ resultado.paneles }}";
 
+    {% if levantamiento and levantamiento.antepecho.necesita %}
+    // 👉 ANTEPECHO: pieza FIJA, solo informativa. No entra en paneles, rieles, chicote, resortes ni peso.
+    let htmlAntepecho = '<div class="antepecho-detalle"><strong>' + {{ levantamiento.antepecho.etiqueta|tojson }} + ':</strong> ' + {{ levantamiento.antepecho.texto|tojson }};
+    {% if levantamiento.antepecho.detalle %}
+    htmlAntepecho += '<div class="antepecho-nota">' + {{ levantamiento.antepecho.detalle|tojson }} + '</div>';
+    {% endif %}
+    htmlAntepecho += '<div class="antepecho-nota">Pieza fija: no forma parte del portón móvil.</div></div>';
+    detalles.innerHTML += htmlAntepecho;
+    {% endif %}
+
     let base = "{{ resultado.herraje }}".split(", ");
 
     base.forEach(item => {
@@ -816,6 +838,18 @@ function actualizar() {
     let liChicote = document.createElement("li");
     liChicote.textContent = "{{ resultado.chicote }}";
     listaComplementos.appendChild(liChicote);
+    {% endif %}
+
+    // 👉 TIPO DE INSTALACIÓN (Complementos) — solo si se usó el asistente de medidas
+    {% if levantamiento %}
+    let liInstalacion = document.createElement("li");
+    liInstalacion.textContent = "Tipo de instalación: " + {{ levantamiento.tipo_instalacion.texto|tojson }};
+    listaComplementos.appendChild(liInstalacion);
+    {% if levantamiento.perfil and levantamiento.perfil.aplica %}
+    let liPerfil = document.createElement("li");
+    liPerfil.textContent = {{ levantamiento.perfil.texto|tojson }};
+    listaComplementos.appendChild(liPerfil);
+    {% endif %}
     {% endif %}
 
     itemsAgregados.forEach(item => {
@@ -892,6 +926,9 @@ function imprimirContenido() {
             <!-- DATOS -->
             <div style="margin-top:20px;">
                 <p><strong>DETALLE DE PANEL:</strong> ${detallePanel}</p>
+                {% if levantamiento and levantamiento.antepecho.necesita %}
+                <p><strong>{{ levantamiento.antepecho.etiqueta|upper }}:</strong> {{ levantamiento.antepecho.texto }}{% if levantamiento.antepecho.detalle %}. {{ levantamiento.antepecho.detalle }}{% endif %} (Pieza fija: no forma parte del portón móvil)</p>
+                {% endif %}
                 <p><strong>FECHA:</strong> ${fecha}</p>
                 <p><strong>Altura del Portón:</strong> {{ alto }} cm</p>
                  <p><strong>Ancho del Portón:</strong> {{ ancho }} cm</p>

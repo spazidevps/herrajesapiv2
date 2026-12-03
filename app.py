@@ -1,5 +1,6 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, jsonify
 from c_herrajes import calcular_herrajes
+from levantamiento import calcular_levantamiento, LevantamientoError
 
 app = Flask(__name__)
 
@@ -38,12 +39,35 @@ def g_chicote():
 
     return render_template('chicote.html', longitud_chicote=longitud_chicote)
 
+# ================= ASISTENTE DE MEDIDAS (levantamiento) =================
+# Lo usa el navegador para mostrar y autocompletar las medidas finales.
+# El cálculo vive en levantamiento.py (única fuente), el mismo que usa /calcular.
+@app.route('/asistente/calcular', methods=['POST'])
+def asistente_calcular():
+    try:
+        datos = calcular_levantamiento(request.form)
+    except LevantamientoError as e:
+        return jsonify({'ok': False, 'errores': e.errores}), 400
+    return jsonify({'ok': True, **datos})
+
 # ================= HERREAJES =================
 @app.route('/calcular', methods=['POST'])
 def calcular():
 
-    ancho = float(request.form.get('ancho'))
-    alto = float(request.form.get('alto'))
+    # 👉 Si se usó el asistente de medidas, el backend RECALCULA ancho y alto finales
+    #    a partir de los datos del levantamiento (no confía en lo que calculó el navegador).
+    levantamiento = None
+    if request.form.get('asistente_usado') == 'si':
+        try:
+            levantamiento = calcular_levantamiento(request.form)
+        except LevantamientoError as e:
+            return render_template('GHerrajes.html', errores=e.errores), 400
+        ancho = levantamiento['ancho_final']
+        alto = levantamiento['alto_final']
+    else:
+        ancho = float(request.form.get('ancho'))
+        alto = float(request.form.get('alto'))
+
     tipo_porton = request.form.get('tipo_porton')
     peso_form = request.form.get('peso')
 
@@ -93,7 +117,8 @@ def calcular():
         resultado=resultado,
         rieles=rieles,
         chicote=resultado['chicote'],
-        opciones_resortes=resultado.get('opciones_resortes', [])
+        opciones_resortes=resultado.get('opciones_resortes', []),
+        levantamiento=levantamiento  # None si no se usó el asistente
     )
 
 # ================= RUN =================

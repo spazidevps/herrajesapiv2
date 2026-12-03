@@ -434,6 +434,118 @@
 /*------------------------------------------------------------hasta aqui ultimo ajuste con colores---------------------------------------------------------------------*/
 
 
+        /* ===== Asistente de medidas (levantamiento) ===== */
+        .btn-link-asistente {
+            color: #ffffff;
+            text-decoration: underline;
+            padding: 0;
+            text-align: left;
+            white-space: normal;
+        }
+        .btn-link-asistente:hover { color: #ffd54f; }
+
+        .asistente-box {
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            padding: 8px 12px 10px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            font-size: 13px;
+        }
+        .asistente-box label { font-size: 13px; margin-bottom: 2px; }
+        .asistente-box .form-control { height: 30px; padding: 2px 8px; font-size: 13px; }
+        .asistente-box .form-check { margin-right: 10px; min-height: 0; }
+        .asistente-box .form-check-label { font-size: 13px; }
+        .asistente-cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+        .asistente-cabecera h6 { font-weight: 700; margin: 0; font-size: 14px; }
+        .asistente-ayuda { display: block; color: #d6e4f5; font-size: 11px; line-height: 1.25; margin-top: 2px; }
+        .asistente-seccion {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.3);
+        }
+        .asistente-resumen {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 6px;
+            padding: 6px 10px;
+            margin-top: 8px;
+            font-size: 12.5px;
+            line-height: 1.35;
+        }
+        .asistente-resumen .mb-1 { margin-bottom: 2px !important; }
+        .asistente-resumen small { font-size: 11px; color: #d6e4f5; }
+        .asistente-errores {
+            background: #f8d7da;
+            color: #721c24;
+            border-radius: 6px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 12.5px;
+        }
+
+        /* ===== Gráfico del tipo de instalación (aparece al calcular con el asistente) ===== */
+        .tarjeta-inst {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #cfd8e3;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 18px auto 0;
+            padding: 14px 18px 16px;
+            text-align: center;
+            color: #1b1b1b;
+        }
+        .tarjeta-inst h6 { font-size: 16px; font-weight: 700; margin: 0 0 8px; color: #004684; }
+        .inst-tabs { display: flex; justify-content: center; gap: 6px; margin: 0 0 8px; flex-wrap: wrap; }
+        .inst-tabs button { border: 1px solid #9db4d1; background: #fff; color: #004684; border-radius: 16px; padding: 3px 12px; font-size: 13px; cursor: pointer; line-height: 1.4; }
+        .inst-tabs button.activo { background: #004684; color: #fff; border-color: #004684; }
+        .inst-caption { font-size: 13px; font-weight: 600; color: #1b1b1b; margin: 0 0 4px; line-height: 1.3; }
+        #inst-dibujo svg { display: block; width: 100%; height: auto; }
+        .inst-nota { font-size: 15px; color: #1b1b1b; margin: 8px 0 0; line-height: 1.35; }
+        .inst-perfil { font-size: 14px; color: #1b1b1b; margin: 8px 0 0; padding: 7px 10px; border-radius: 6px; background: #eef3f9; line-height: 1.35; }
+        .inst-perfil.con-perfil { background: #fff1c9; }
+
+        /* ===== Asistente como ventana emergente ===== */
+        .modal-asistente {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            z-index: 2000;
+        }
+        .modal-asistente.abierto { display: flex; }
+        .modal-asistente .asistente-box {
+            background: #0d4f8b;
+            color: #ffffff;
+            width: 100%;
+            max-width: 480px;
+            max-height: 94vh;
+            overflow-y: auto;
+            margin: 0;
+            padding: 12px 16px 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .asistente-cerrar {
+            background: none;
+            border: 0;
+            color: #ffffff;
+            font-size: 26px;
+            line-height: 1;
+            padding: 0 4px;
+            cursor: pointer;
+        }
+        .asistente-cerrar:hover { color: #ffd54f; }
+        .asistente-acciones { margin-top: 4px; }
+        .asistente-acciones .asistente-quitar { margin-right: 14px; }
+        .asistente-quitar {
+            background: none; border: 0; padding: 0; color: #ffffff;
+            text-decoration: underline; font-size: 12px; cursor: pointer;
+        }
+        .asistente-quitar:hover { color: #ffd54f; }
+
     </style>
 </head>
 
@@ -523,6 +635,11 @@
                     </div>
 
                     <div class="card-body">
+                        {% if errores %}
+                        <div class="alert alert-danger" role="alert">
+                            {% for e in errores %}<div>{{ e }}</div>{% endfor %}
+                        </div>
+                        {% endif %}
                         <form method="POST" action="/calcular" onsubmit="return validarFormulario()">
 
                             <input type="hidden" id="tipo_porton" name="tipo_porton" value="spazi">
@@ -536,6 +653,125 @@
                                 <label>Alto:</label>
                                 <input type="number" step="any" class="form-control" id="alto" name="alto" placeholder="Alto (m)">
                             </div>
+
+                            <!-- ===================== ASISTENTE DE MEDIDAS (levantamiento) ===================== -->
+                            <div class="form-group mb-3">
+                                <button type="button" class="btn btn-link btn-link-asistente" onclick="abrirAsistente()">
+                                    📐 ¿Tienes las medidas del levantamiento? Calcula aquí el ancho y alto finales
+                                </button>
+                            </div>
+
+                            <div id="asistente-resumen" class="asistente-resumen" style="display: none;"></div>
+
+                            <div id="modal-asistente" class="modal-asistente" onclick="if (event.target === this) cerrarAsistente()">
+                            <div id="panel-asistente" class="asistente-box" role="dialog" aria-modal="true" aria-label="Asistente de medidas">
+                                <input type="hidden" id="asistente_usado" name="asistente_usado" value="">
+
+                                <div class="asistente-cabecera">
+                                    <h6>Asistente de medidas</h6>
+                                    <button type="button" class="asistente-cerrar" aria-label="Cerrar" title="Cerrar" onclick="cerrarAsistente()">&times;</button>
+                                    <div class="w-100">
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="modo" id="modo-guiado" value="guiado" checked onchange="cambiarModoAsistente()">
+                                            <label class="form-check-label" for="modo-guiado">Guiado</label>
+                                        </div>
+                                        <div class="form-check form-check-inline mr-0">
+                                            <input class="form-check-input" type="radio" name="modo" id="modo-directo" value="directo" onchange="cambiarModoAsistente()">
+                                            <label class="form-check-label" for="modo-directo">Directo</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Claro -->
+                                <div class="asistente-seccion">
+                                    <div class="form-row">
+                                        <div class="form-group col-6 mb-0">
+                                            <label>Ancho del claro (m):</label>
+                                            <input type="number" step="any" class="form-control" id="claro_ancho" name="claro_ancho" placeholder="Ej. 3.09">
+                                        </div>
+                                        <div class="form-group col-6 mb-0">
+                                            <label>Alto del claro (m):</label>
+                                            <input type="number" step="any" class="form-control" id="claro_alto" name="claro_alto" placeholder="Ej. 2.41">
+                                        </div>
+                                    </div>
+                                    <span class="asistente-ayuda">Alto: del piso a la parte de abajo de la trabe (o al techo si no hay trabe).</span>
+                                </div>
+
+                                <!-- Modo guiado -->
+                                <div id="asistente-guiado" class="asistente-seccion">
+                                    <div class="form-row">
+                                        <div class="col-6">
+                                            <label class="d-block">¿Columnas o muros propios?</label>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="tiene_columnas" id="columnas-si" value="si" onchange="mostrarColumnas()">
+                                                <label class="form-check-label" for="columnas-si">Sí</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="tiene_columnas" id="columnas-no" value="no" onchange="mostrarColumnas()">
+                                                <label class="form-check-label" for="columnas-no">No</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="d-block">¿Trabe o cadena arriba?</label>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="tiene_trabe" id="trabe-si" value="si" onchange="mostrarTrabe()">
+                                                <label class="form-check-label" for="trabe-si">Sí</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="tiene_trabe" id="trabe-no" value="no" onchange="mostrarTrabe()">
+                                                <label class="form-check-label" for="trabe-no">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="asistente-ayuda">Sin columnas ni muros: entre paredes (chambranas). Con columnas o muros: por dentro.</span>
+
+                                    <div id="grupo-trabe" class="mt-2" style="display: none;">
+                                        <label>Altura de la trabe (cm):</label>
+                                        <input type="number" step="any" class="form-control" id="altura_trabe_cm" name="altura_trabe_cm" placeholder="Ej. 28">
+                                    </div>
+                                </div>
+
+                                <!-- Modo directo -->
+                                <div id="asistente-directo" class="asistente-seccion" style="display: none;">
+                                    <div class="form-row">
+                                        <div class="col-6">
+                                            <label>Tipo de instalación:</label>
+                                            <select class="form-control" id="tipo_instalacion_directo" name="tipo_instalacion_directo" onchange="mostrarColumnas()">
+                                                <option value="">Selecciona...</option>
+                                                <option value="entre_paredes">Entre paredes</option>
+                                                <option value="por_dentro">Por dentro</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-6">
+                                            <label>Antepecho (cm):</label>
+                                            <input type="number" step="any" class="form-control" id="antepecho_directo_cm" name="antepecho_directo_cm" placeholder="0 si no lleva">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Ancho de las columnas o muros propios (instalación por dentro) -->
+                                <div id="asistente-columnas" class="asistente-seccion" style="display: none;">
+                                    <div class="form-row">
+                                        <div class="col-6">
+                                            <label>Columna izquierda (cm):</label>
+                                            <input type="number" step="any" class="form-control" id="columna_izq_cm" name="columna_izq_cm" placeholder="Ancho en cm">
+                                        </div>
+                                        <div class="col-6">
+                                            <label>Columna derecha (cm):</label>
+                                            <input type="number" step="any" class="form-control" id="columna_der_cm" name="columna_der_cm" placeholder="Ancho en cm">
+                                        </div>
+                                    </div>
+                                    <span class="asistente-ayuda">Cada columna o muro debe medir al menos 7 cm. Si mide menos, se agrega un perfil para completarlo.</span>
+                                </div>
+
+                                <button type="button" class="btn btn-light btn-sm btn-block mt-2" onclick="calcularAsistente()">
+                                    Calcular medidas finales
+                                </button>
+
+                                <div id="asistente-errores" class="asistente-errores" style="display: none;"></div>
+                            </div>
+                            </div>
+                            <!-- ===================== FIN ASISTENTE DE MEDIDAS ===================== -->
 
                             <div class="form-group" id="grupo-peso" style="display: none;">
                                 <label>Peso (kg):</label>
@@ -585,6 +821,22 @@
 
                 </div>
 
+                <!-- ===================== TIPO DE INSTALACIÓN (solo después de calcular con el asistente) ===================== -->
+                <div id="tarjeta-instalacion" class="tarjeta-inst" data-sel="">
+                    <h6>Tipo de instalación</h6>
+                    <div class="inst-tabs" role="tablist" aria-label="Vista del dibujo">
+                        <button type="button" class="activo" data-vista="frente" onclick="cambiarVistaInstalacion('frente')">Frente</button>
+                        <button type="button" data-vista="planta_cerrado" onclick="cambiarVistaInstalacion('planta_cerrado')">Planta · cerrado</button>
+                        <button type="button" data-vista="planta_abierto" onclick="cambiarVistaInstalacion('planta_abierto')">Planta · abierto</button>
+                    </div>
+                    <p id="inst-caption" class="inst-caption"></p>
+                    <div id="inst-dibujo"></div>
+                    <p id="inst-nota" class="inst-nota"></p>
+                    <p id="inst-perfil" class="inst-perfil" style="display: none;"></p>
+                </div>
+                <!-- ===================== FIN TIPO DE INSTALACIÓN ===================== -->
+
+
             </div>
 
         </div>
@@ -623,7 +875,357 @@
             }
         }
 
+        // ===================== ASISTENTE DE MEDIDAS (levantamiento) =====================
+        // El cálculo NO se hace aquí: se consulta a /asistente/calcular (levantamiento.py),
+        // el mismo código que vuelve a ejecutar /calcular al generar. Así no hay reglas duplicadas.
+
+        function abrirAsistente() {
+            document.getElementById("modal-asistente").classList.add("abierto");
+            const primero = document.getElementById("claro_ancho");
+            if (primero) { primero.focus(); }
+        }
+
+        // ===== Dibujo del tipo de instalación (paleta del documento de producción) =====
+        const INST_C = { pared: "#FBE5D6", paredBorde: "#2F5597", panel: "#BDD7EE", panelUlt: "#B4C7E7",
+                         linea: "#2F5597", chambrana: "#4472C4", antepecho: "#8FB4E3", contorno: "#1F3864", perfil: "#FFC000", perfilBorde: "#B07800" };
+        let instEstado = { tipo: "", remate: "trabe", perfil: null, vista: "frente" };
+
+        function instRect(x, y, w, h, fill, stroke, sw) {
+            return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '"' +
+                   (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 1) + '"' : '') + '/>';
+        }
+        function instTxt(x, y, t, size, fill) {
+            return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 9) + '" fill="' + (fill || "#333") + '" text-anchor="middle">' + t + '</text>';
+        }
+        function instLadosConPerfil(perfil) {
+            const r = { izquierda: false, derecha: false };
+            if (perfil && perfil.aplica && perfil.lados) {
+                perfil.lados.forEach(function (l) { if (l.necesita) { r[l.lado] = true; } });
+            }
+            return r;
+        }
+
+        function instBloquePaneles(x, y, w, h) {
+            let o = "";
+            const n = 5, alto = h / n;
+            for (let i = 0; i < n; i++) {
+                o += instRect(x, y + i * alto, w, alto, i === n - 1 ? INST_C.panelUlt : INST_C.panel, INST_C.linea, 0.8);
+            }
+            return o + instRect(x, y, w, h, "none", INST_C.contorno, 1.2);
+        }
+
+        function instSvgFrente(e) {
+            const L = 20, R = 280, WW = 24, TOP = 8, BOT = 168, REM = 34, CH = 7;
+            const y0 = TOP + REM, pd = e.tipo === "por_dentro";
+            const lp = instLadosConPerfil(e.perfil);
+            let o = "";
+            o += instRect(L, TOP, WW, BOT - TOP, INST_C.pared, INST_C.paredBorde, 1);
+            o += instRect(R - WW, TOP, WW, BOT - TOP, INST_C.pared, INST_C.paredBorde, 1);
+            if (pd) {
+                o += instBloquePaneles(L + WW - 4, y0, (R - WW + 4) - (L + WW - 4), BOT - y0);
+                const yp = TOP + (e.remate === "trabe" ? REM : e.remate === "trabe_antepecho" ? 14 : 0);
+                if (lp.izquierda) { o += instRect(L + WW - 10, yp, 6, BOT - yp, INST_C.perfil, INST_C.perfilBorde, 1); }
+                if (lp.derecha) { o += instRect(R - WW + 4, yp, 6, BOT - yp, INST_C.perfil, INST_C.perfilBorde, 1); }
+            } else {
+                o += instRect(L + WW, y0, CH, BOT - y0, INST_C.chambrana, INST_C.contorno, 0.8);
+                o += instRect(R - WW - CH, y0, CH, BOT - y0, INST_C.chambrana, INST_C.contorno, 0.8);
+                o += instBloquePaneles(L + WW + CH, y0, (R - WW - CH) - (L + WW + CH), BOT - y0);
+            }
+            // Remate superior: la trabe (concreto, color pared) cruza completa sobre las columnas;
+            // el antepecho (azul) va solo de columna a columna: cubre las chambranas (entre paredes)
+            // o mide lo mismo que los paneles (por dentro), sin tapar las columnas.
+            const ax = pd ? L + WW - 4 : L + WW, aw = pd ? (R - WW + 4) - (L + WW - 4) : (R - WW) - (L + WW);
+            if (e.remate === "trabe") {
+                o += instRect(L, TOP, R - L, REM, INST_C.pared, INST_C.paredBorde, 1);
+                o += instTxt(150, TOP + 21, "Trabe", 10);
+            } else if (e.remate === "trabe_antepecho") {
+                o += instRect(L, TOP, R - L, 14, INST_C.pared, INST_C.paredBorde, 1);
+                o += instTxt(150, TOP + 11, "Trabe", 9);
+                o += instRect(ax, TOP + 14, aw, REM - 14, INST_C.antepecho, INST_C.contorno, 1.4);
+                o += instTxt(150, TOP + 28, "Antepecho", 10, "#10294d");
+            } else {
+                o += instRect(ax, TOP, aw, REM, INST_C.antepecho, INST_C.contorno, 1.4);
+                o += instTxt(150, TOP + 21, "Antepecho", 10, "#10294d");
+            }
+            if (!pd) { o += instTxt(L + WW + 4, BOT + 12, "Chambrana", 8); o += instTxt(R - WW - 4, BOT + 12, "Chambrana", 8); }
+            if (pd && lp.izquierda) { o += instTxt(L + WW - 7, BOT + 12, "Perfil", 8, "#8a5a00"); }
+            if (pd && lp.derecha) { o += instTxt(R - WW + 7, BOT + 12, "Perfil", 8, "#8a5a00"); }
+            return '<svg viewBox="0 0 300 184" role="img" aria-label="Vista de frente">' + o + '</svg>';
+        }
+
+        function instSvgPlanta(e, abierto) {
+            const L = 20, R = 280, WW = 24, TOP = 6, BOT = 150, CH = 8;
+            const pd = e.tipo === "por_dentro";
+            const lp = instLadosConPerfil(e.perfil);
+            const xi = L + WW, xd = R - WW;          // caras interiores de las paredes
+            const yP = BOT - 22;                      // posición del portón cerrado
+            let o = "";
+            o += instRect(L, TOP, WW, BOT - TOP, INST_C.pared, INST_C.paredBorde, 1);
+            o += instRect(R - WW, TOP, WW, BOT - TOP, INST_C.pared, INST_C.paredBorde, 1);
+            const x1 = pd ? xi + 6 : xi + CH, x2 = pd ? xd - 6 : xd - CH;
+            if (abierto) {
+                o += instRect(xi + 1, 20, 5, BOT - 20, "#ffffff", INST_C.contorno, 1);   // rieles
+                o += instRect(xd - 6, 20, 5, BOT - 20, "#ffffff", INST_C.contorno, 1);
+                o += instBloquePaneles(x1, 36, x2 - x1, BOT - 36 - 4);
+                o += instTxt(150, BOT + 16, "Portón abierto", 9);
+            } else {
+                o += instRect(x1, yP, x2 - x1, 6, INST_C.chambrana, INST_C.contorno, 0.8);
+                o += instTxt(150, BOT + 16, "Portón cerrado", 9);
+            }
+            if (pd) {
+                if (lp.izquierda) { o += instRect(xi, BOT - 28, CH + 2, 18, INST_C.perfil, INST_C.perfilBorde, 1); o += instTxt(xi + 6, BOT + 13, "Perfil", 8, "#8a5a00"); }
+                if (lp.derecha) { o += instRect(xd - CH - 2, BOT - 28, CH + 2, 18, INST_C.perfil, INST_C.perfilBorde, 1); o += instTxt(xd - 6, BOT + 13, "Perfil", 8, "#8a5a00"); }
+            } else {
+                o += instRect(xi, BOT - 28, CH, 18, INST_C.chambrana, INST_C.contorno, 0.8);
+                o += instRect(xd - CH, BOT - 28, CH, 18, INST_C.chambrana, INST_C.contorno, 0.8);
+            }
+            return '<svg viewBox="0 0 300 168" role="img" aria-label="Vista en planta">' + o + '</svg>';
+        }
+
+        function instCaption(e) {
+            const lugar = e.tipo === "por_dentro" ? "por dentro" : "entre paredes";
+            if (e.vista === "frente") {
+                let con = e.remate === "trabe" ? "trabe frontal"
+                        : e.remate === "trabe_antepecho" ? "trabe frontal y antepecho horizontal"
+                        : "antepecho horizontal";
+                if (e.tipo !== "por_dentro") { con += " y chambranas verticales"; }
+                return "Portón seccional cerrado instalado " + lugar + ", vista de frente con " + con;
+            }
+            const estado = e.vista === "planta_abierto" ? "abierto" : "cerrado";
+            return "Portón seccional " + estado + " instalado " + lugar + ", vista en planta" +
+                   (e.tipo !== "por_dentro" && estado === "cerrado" ? " con chambranas verticales instaladas" : "");
+        }
+
+        function dibujarInstalacion() {
+            const e = instEstado;
+            if (!e.tipo) { return; }
+            document.getElementById("inst-caption").textContent = instCaption(e);
+            document.getElementById("inst-dibujo").innerHTML =
+                e.vista === "frente" ? instSvgFrente(e) : instSvgPlanta(e, e.vista === "planta_abierto");
+            document.querySelectorAll("#tarjeta-instalacion .inst-tabs button").forEach(function (b) {
+                b.classList.toggle("activo", b.getAttribute("data-vista") === e.vista);
+            });
+        }
+
+        function cambiarVistaInstalacion(vista) {
+            instEstado.vista = vista;
+            dibujarInstalacion();
+        }
+
+        // Muestra (o esconde) la tarjeta del tipo de instalación. Solo se muestra con un cálculo confirmado.
+        function marcarInstalacion(clave, texto, perfil, remate) {
+            const tarjeta = document.getElementById("tarjeta-instalacion");
+            tarjeta.setAttribute("data-sel", clave || "");
+            tarjeta.style.display = clave ? "block" : "none";
+            document.getElementById("inst-nota").textContent = texto || "";
+            const cajaPerfil = document.getElementById("inst-perfil");
+            const hayPerfil = !!(clave && perfil && perfil.aplica);
+            cajaPerfil.style.display = hayPerfil ? "block" : "none";
+            cajaPerfil.textContent = hayPerfil ? perfil.texto : "";
+            cajaPerfil.classList.toggle("con-perfil", hayPerfil && !!perfil.necesita);
+            if (clave) {
+                instEstado = { tipo: clave, remate: remate || "trabe", perfil: perfil || null, vista: "frente" };
+                dibujarInstalacion();
+                try { tarjeta.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) { /* sin desplazamiento */ }
+            }
+        }
+
+        function cerrarAsistente() {
+            // "Minimiza" la ventana: los datos capturados se conservan para volver a abrirla
+            document.getElementById("modal-asistente").classList.remove("abierto");
+            // Sin cálculo confirmado no se deja ningún tipo de instalación marcado
+            if (document.getElementById("asistente_usado").value !== "si") { marcarInstalacion(null); }
+        }
+
+        function asistenteAbierto() {
+            return document.getElementById("modal-asistente").classList.contains("abierto");
+        }
+
+        function quitarAsistente() {
+            // Descarta el cálculo y devuelve Ancho/Alto al usuario (conserva los valores escritos)
+            firmaUltimoCalculo = null;
+            invalidarAsistente();
+            cerrarAsistente();
+        }
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && asistenteAbierto()) { cerrarAsistente(); }
+        });
+
+        function bloquearMedidas(bloquear) {
+            document.getElementById("ancho").readOnly = bloquear;
+            document.getElementById("alto").readOnly = bloquear;
+        }
+
+        function invalidarAsistente() {
+            document.getElementById("asistente_usado").value = "";
+            bloquearMedidas(false);
+            document.getElementById("asistente-resumen").style.display = "none";
+            document.getElementById("asistente-errores").style.display = "none";
+            marcarInstalacion(null);
+        }
+
+        function cambiarModoAsistente() {
+            const guiado = document.getElementById("modo-guiado").checked;
+            document.getElementById("asistente-guiado").style.display = guiado ? "block" : "none";
+            document.getElementById("asistente-directo").style.display = guiado ? "none" : "block";
+            mostrarColumnas();
+        }
+
+        // El ancho de las columnas solo se pide cuando la instalación es "por dentro"
+        function mostrarColumnas() {
+            const guiado = document.getElementById("modo-guiado").checked;
+            const porDentro = guiado
+                ? document.getElementById("columnas-si").checked
+                : document.getElementById("tipo_instalacion_directo").value === "por_dentro";
+            document.getElementById("asistente-columnas").style.display = porDentro ? "block" : "none";
+        }
+
+        function mostrarTrabe() {
+            const hay = document.getElementById("trabe-si").checked;
+            document.getElementById("grupo-trabe").style.display = hay ? "block" : "none";
+        }
+
+        function mostrarErroresAsistente(lista) {
+            const caja = document.getElementById("asistente-errores");
+            caja.innerHTML = "";
+            lista.forEach(function (msg) {
+                const d = document.createElement("div");
+                d.textContent = msg;
+                caja.appendChild(d);
+            });
+            caja.style.display = "block";
+        }
+
+        function aplicarResultadoAsistente(res) {
+            document.getElementById("ancho").value = res.ancho_final;
+            document.getElementById("alto").value = res.alto_final;
+            document.getElementById("asistente_usado").value = "si";
+            bloquearMedidas(true);
+
+            const caja = document.getElementById("asistente-resumen");
+            caja.innerHTML = "";
+
+            function linea(titulo, texto) {
+                const d = document.createElement("div");
+                d.className = "mb-1";
+                if (titulo) {
+                    const b = document.createElement("strong");
+                    b.textContent = titulo + " ";
+                    d.appendChild(b);
+                }
+                d.appendChild(document.createTextNode(texto));
+                caja.appendChild(d);
+            }
+
+            linea("Instalación:", res.tipo_instalacion.texto);
+            if (res.perfil && res.perfil.aplica) { linea("", res.perfil.texto); }
+            marcarInstalacion(res.tipo_instalacion.clave, res.tipo_instalacion.texto, res.perfil, res.remate);
+
+            const a = res.antepecho;
+            if (a.necesita) {
+                linea(a.etiqueta + ":", a.texto);
+                if (a.detalle) { linea("", a.detalle); }
+            } else {
+                linea("Antepecho:", "No se requiere.");
+            }
+
+            linea("Final:", res.ancho_final + " m de ancho × " + res.alto_final + " m de alto");
+
+            const nota = document.createElement("small");
+            nota.textContent = "Ya se llenaron Ancho y Alto. Continúa con el formulario y da clic en GENERAR.";
+            caja.appendChild(nota);
+
+            const acciones = document.createElement("div");
+            acciones.className = "asistente-acciones";
+            const editar = document.createElement("button");
+            editar.type = "button";
+            editar.className = "asistente-quitar";
+            editar.textContent = "Editar medidas del levantamiento";
+            editar.onclick = abrirAsistente;
+            const quitar = document.createElement("button");
+            quitar.type = "button";
+            quitar.className = "asistente-quitar";
+            quitar.textContent = "Quitar asistente";
+            quitar.onclick = quitarAsistente;
+            acciones.appendChild(editar);
+            acciones.appendChild(quitar);
+            caja.appendChild(acciones);
+
+            caja.style.display = "block";
+
+            // Se cierra la ventana y se continúa con el flujo normal del formulario
+            cerrarAsistente();
+        }
+
+        // Lee los campos del asistente tal como se enviarán al servidor
+        function datosAsistente() {
+            const pares = [];
+            document.getElementById("panel-asistente").querySelectorAll("input, select").forEach(function (el) {
+                if (!el.name || el.name === "asistente_usado") return;
+                if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
+                pares.push([el.name, el.value]);
+            });
+            return pares;
+        }
+
+        function firmaAsistente() {
+            return datosAsistente().map(function (p) { return p.join("="); }).join("&");
+        }
+
+        let firmaUltimoCalculo = null;
+
+        function calcularAsistente() {
+            const datos = new FormData();
+            datosAsistente().forEach(function (p) { datos.append(p[0], p[1]); });
+            const firma = firmaAsistente();
+
+            fetch("/asistente/calcular", { method: "POST", body: datos })
+                .then(function (resp) { return resp.json(); })
+                .then(function (res) {
+                    invalidarAsistente();
+                    // Si el usuario cambió algo mientras se calculaba, se descarta esta respuesta
+                    if (firmaAsistente() !== firma) { return; }
+                    firmaUltimoCalculo = firma;
+                    if (!res.ok) {
+                        mostrarErroresAsistente(res.errores || ["No se pudieron calcular las medidas."]);
+                        return;
+                    }
+                    aplicarResultadoAsistente(res);
+                })
+                .catch(function () {
+                    invalidarAsistente();
+                    mostrarErroresAsistente(["No se pudo comunicar con el servidor. Intenta de nuevo."]);
+                });
+        }
+
+        // Si algún dato del asistente cambió respecto al último cálculo, hay que volver a calcular.
+        // Se compara el CONTENIDO (no solo el evento): el navegador puede disparar un "change"
+        // tardío al salir de un campo (por ejemplo después de Enter) aunque el valor sea el mismo.
+        function alCambiarAsistente() {
+            if (firmaAsistente() !== firmaUltimoCalculo) {
+                invalidarAsistente();
+            }
+        }
+        document.getElementById("panel-asistente").addEventListener("input", alCambiarAsistente);
+        document.getElementById("panel-asistente").addEventListener("change", alCambiarAsistente);
+
+
+        // Enter dentro del asistente calcula (no envía el formulario completo)
+        document.getElementById("panel-asistente").addEventListener("keydown", function (e) {
+            if (e.key === "Enter" && e.target.tagName === "INPUT") {
+                e.preventDefault();
+                calcularAsistente();
+            }
+        });
+
         function validarFormulario(){  // funcion agregada 12/03/2026 para mandar alertas de unidades maximas permitidas
+
+            // Con la ventana del asistente abierta no se genera: primero hay que calcular o cerrarla
+            if (asistenteAbierto() && document.getElementById("asistente_usado").value !== "si") {
+                alert("Da clic en 'Calcular medidas finales' o cierra la ventana del asistente para capturar el ancho y alto manualmente.");
+                return false;
+            }
 
             let ancho = parseFloat(document.getElementById("ancho").value);
             let alto = parseFloat(document.getElementById("alto").value);
@@ -697,4 +1299,5 @@
 </body>
 
 </html>
+
 

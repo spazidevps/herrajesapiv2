@@ -444,26 +444,7 @@
         }
         .btn-link-asistente:hover { color: #ffd54f; }
 
-        .asistente-box {
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 8px;
-            padding: 8px 12px 10px;
-            margin-bottom: 10px;
-            background: rgba(255, 255, 255, 0.08);
-            font-size: 13px;
-        }
-        .asistente-box label { font-size: 13px; margin-bottom: 2px; }
-        .asistente-box .form-control { height: 30px; padding: 2px 8px; font-size: 13px; }
-        .asistente-box .form-check { margin-right: 10px; min-height: 0; }
-        .asistente-box .form-check-label { font-size: 13px; }
-        .asistente-cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
-        .asistente-cabecera h6 { font-weight: 700; margin: 0; font-size: 14px; }
-        .asistente-ayuda { display: block; color: #d6e4f5; font-size: 11px; line-height: 1.25; margin-top: 2px; }
-        .asistente-seccion {
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px dashed rgba(255, 255, 255, 0.3);
-        }
+        /* Resumen del cálculo (queda debajo del botón, en la tarjeta del formulario) */
         .asistente-resumen {
             background: rgba(0, 0, 0, 0.25);
             border-radius: 6px;
@@ -474,70 +455,6 @@
         }
         .asistente-resumen .mb-1 { margin-bottom: 2px !important; }
         .asistente-resumen small { font-size: 11px; color: #d6e4f5; }
-        .asistente-errores {
-            background: #f8d7da;
-            color: #721c24;
-            border-radius: 6px;
-            padding: 5px 10px;
-            margin-top: 8px;
-            font-size: 12.5px;
-        }
-
-        /* ===== Gráfico del tipo de instalación (aparece al calcular con el asistente) ===== */
-        .tarjeta-inst {
-            display: none;
-            background: #ffffff;
-            border: 1px solid #cfd8e3;
-            border-radius: 10px;
-            max-width: 500px;
-            margin: 18px auto 0;
-            padding: 14px 18px 16px;
-            text-align: center;
-            color: #1b1b1b;
-        }
-        .tarjeta-inst h6 { font-size: 16px; font-weight: 700; margin: 0 0 8px; color: #004684; }
-        .inst-tabs { display: flex; justify-content: center; gap: 6px; margin: 0 0 8px; flex-wrap: wrap; }
-        .inst-tabs button { border: 1px solid #9db4d1; background: #fff; color: #004684; border-radius: 16px; padding: 3px 12px; font-size: 13px; cursor: pointer; line-height: 1.4; }
-        .inst-tabs button.activo { background: #004684; color: #fff; border-color: #004684; }
-        .inst-caption { font-size: 13px; font-weight: 600; color: #1b1b1b; margin: 0 0 4px; line-height: 1.3; }
-        #inst-dibujo svg { display: block; width: 100%; height: auto; }
-        .inst-nota { font-size: 15px; color: #1b1b1b; margin: 8px 0 0; line-height: 1.35; }
-        .inst-perfil { font-size: 14px; color: #1b1b1b; margin: 8px 0 0; padding: 7px 10px; border-radius: 6px; background: #eef3f9; line-height: 1.35; }
-        .inst-perfil.con-perfil { background: #fff1c9; }
-
-        /* ===== Asistente como ventana emergente ===== */
-        .modal-asistente {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.6);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 12px;
-            z-index: 2000;
-        }
-        .modal-asistente.abierto { display: flex; }
-        .modal-asistente .asistente-box {
-            background: #0d4f8b;
-            color: #ffffff;
-            width: 100%;
-            max-width: 480px;
-            max-height: 94vh;
-            overflow-y: auto;
-            margin: 0;
-            padding: 12px 16px 14px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-        .asistente-cerrar {
-            background: none;
-            border: 0;
-            color: #ffffff;
-            font-size: 26px;
-            line-height: 1;
-            padding: 0 4px;
-            cursor: pointer;
-        }
-        .asistente-cerrar:hover { color: #ffd54f; }
         .asistente-acciones { margin-top: 4px; }
         .asistente-acciones .asistente-quitar { margin-right: 14px; }
         .asistente-quitar {
@@ -546,6 +463,153 @@
         }
         .asistente-quitar:hover { color: #ffd54f; }
 
+        /* ===== Panel del asistente: aparece debajo de la ilustración ===== */
+        .asistente-panel {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #cfd8e3;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 0 auto 20px;
+            padding: 12px 16px 14px;
+            text-align: left;
+            color: #1b1b1b;
+            font-size: 14px;
+        }
+        .asistente-panel.abierto { display: block; }
+        .asistente-panel label { font-size: 13px; font-weight: 600; margin-bottom: 2px; color: #1b1b1b; }
+        .asistente-panel .form-check-label { font-weight: 400; }
+        .asistente-panel .form-control { height: 34px; padding: 2px 8px; font-size: 14px; background: #fff; color: #1b1b1b; border: 1px solid #9db4d1; }
+        .asistente-panel .form-check { margin-right: 10px; min-height: 0; }
+        .asistente-cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+        .asistente-cabecera h6 { font-weight: 700; margin: 0; font-size: 16px; color: #004684; }
+        .asistente-guia { margin-top: 6px; font-size: 12px; color: #1F3864; }
+        .asistente-guia summary { cursor: pointer; font-weight: 600; }
+        .asistente-avisos { background: #FFF4D6; border: 1px solid #E9C46A; color: #6B4E00; border-radius: 6px; padding: 5px 8px; margin: 4px 0; font-size: 12px; }
+        .asi-dots { display: flex; gap: 6px; margin: 10px 0 8px; }
+        .asi-dots span { flex: 1; height: 5px; border-radius: 3px; background: #c3cfdd; }
+        .asi-dots span.on { background: #0d6efd; }
+        .asi-etapa { font-size: 12px; color: #55677c; }
+        .asi-q { font-size: 17px; font-weight: 700; color: #1b1b1b; line-height: 1.25; margin: 2px 0; }
+        .asi-sub { font-size: 13px; color: #55677c; margin-bottom: 8px; line-height: 1.35; }
+        .asi-medidas { font-size: 13px; color: #1b1b1b; margin: 4px 0 8px; line-height: 1.5; }
+        .asi-rec { font-size: 12.5px; background: #FFF4D6; color: #6B4E00; border-radius: 8px; padding: 6px 9px; margin-bottom: 6px; line-height: 1.4; }
+        .asi-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+        .asi-opt { position: relative; margin: 0 !important; cursor: pointer; font-weight: 400 !important; }
+        .asi-opt input { position: absolute; opacity: 0; pointer-events: none; }
+        .asi-opt-body { display: block; height: 100%; border: 1.5px solid #c3cfdd; border-radius: 10px; padding: 9px 10px; background: #fff; }
+        .asi-opt-body b { display: block; font-size: 14px; color: #1b1b1b; }
+        .asi-opt-body small { display: block; color: #55677c; font-size: 12px; line-height: 1.3; margin-top: 2px; }
+        .asi-opt:hover .asi-opt-body { border-color: #85b4f5; }
+        .asi-opt input:checked + .asi-opt-body { border-color: #0d6efd; background: #eaf2ff; box-shadow: 0 0 0 1px #0d6efd; }
+        .asi-opt input:focus-visible + .asi-opt-body { outline: 2px solid #0d6efd; outline-offset: 1px; }
+        .asi-ayuda-box { font-size: 12px; background: #eaf2ff; color: #0b3d7a; border-radius: 8px; padding: 6px 9px; margin-top: 6px; line-height: 1.4; }
+        #grupo-trabe { margin-top: 10px; }
+        .asi-opts + details, #grupo-trabe + details { margin-top: 8px; }
+        .asi-nav { display: flex; justify-content: space-between; margin-top: 12px; }
+        .asistente-paso { display: block; font-size: 13px; font-weight: 700; color: #004684; margin-bottom: 3px; }
+        .asistente-glosario { margin: 6px 0 0; padding-left: 16px; color: #1b1b1b; line-height: 1.3; }
+        .asistente-glosario li { margin-bottom: 3px; }
+        .asistente-resumen .resumen-titular { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+        .asistente-resumen details { margin: 4px 0; font-size: 12px; color: #d6e4f5; }
+        .asistente-resumen details summary { cursor: pointer; font-weight: 600; }
+        .asistente-ayuda { display: block; color: #55677c; font-size: 12px; line-height: 1.25; margin-top: 2px; }
+        .asistente-seccion { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #c3cfdd; }
+        .asistente-cerrar { background: none; border: 0; color: #004684; font-size: 26px; line-height: 1; padding: 0 4px; cursor: pointer; }
+        .asistente-cerrar:hover { color: #c0392b; }
+        .asistente-errores { background: #f8d7da; color: #721c24; border-radius: 6px; padding: 6px 10px; margin-top: 10px; font-size: 13px; }
+
+        /* ===== Ilustración con el asistente: capa encima de la foto ===== */
+        .contenedor-porton img { display: block; }
+        .contenedor-porton .ov { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none; }
+        .contenedor-porton.con-asistente .ov { display: block; }
+        .ov-b { position: absolute; box-sizing: border-box; }
+        .ov-trabe { background: rgba(251, 229, 214, 0.95); border: 1.5px solid #2F5597; }
+        .ov-ante { background: rgba(143, 180, 227, 0.95); border: 1.5px solid #1F3864; }
+        .ov-cham { background: rgba(68, 114, 196, 0.92); border: 1px solid #1F3864; }
+        .ov-perfil { background: #FFC000; border: 1px solid #B07800; }
+        /* Etiqueta + campo del claro sobre las flechas */
+        .barra-ancho .fila-etiqueta { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 6px; }
+        .barra-ancho .fila-etiqueta > label { margin-bottom: 0; }
+        .alto-col { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-left: -65px; }
+        .alto-col > label { margin-left: 0 !important; margin-bottom: 0 !important; text-align: center; line-height: 1.15; }
+        .contenedor-porton.con-asistente .alto-col { margin-left: -92px; width: 84px; }
+        .claro-campo { display: none; }
+        .contenedor-porton.con-asistente .claro-campo { display: block; }
+        .claro-campo .lbl-panel { display: none; }
+        .claro-in { display: flex; align-items: center; gap: 4px; background: #fff; border: 2px solid #004684; border-radius: 6px; padding: 0 6px; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+        .claro-in:focus-within { border-color: #0a64c2; box-shadow: 0 0 0 3px rgba(10,100,194,.3); }
+        .claro-in input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #1b1b1b; font-size: 15px; font-weight: 600; padding: 3px 0; height: 30px; -moz-appearance: textfield; }
+        .claro-in input::-webkit-outer-spin-button, .claro-in input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .claro-in input::placeholder { color: #8da0b6; font-weight: 400; font-size: 13px; }
+        .claro-in input:read-only { color: #55677c; }
+        .claro-in .u { color: #004684; font-weight: 700; font-size: 13px; font-style: normal; }
+        .claro-ancho .claro-in { width: 130px; }
+        .claro-alto .claro-in { width: 84px; }
+        /* En pantallas angostas los campos se mueven al panel (ver JS) */
+        .claro-campo.en-panel { display: block; }
+        .claro-campo.en-panel .lbl-panel { display: block; }
+        .claro-campo.en-panel .claro-in { width: 100%; box-shadow: none; border: 1px solid #9db4d1; }
+        .claro-campo.en-panel .claro-in input { font-weight: 400; font-size: 14px; height: 30px; }
+
+        /* Controles bajo la foto cuando el asistente está activo */
+        .inst-controles { display: none; max-width: 500px; margin: 10px auto 0; text-align: center; color: #1b1b1b; }
+        .inst-tabs { display: flex; justify-content: center; gap: 6px; margin: 0 0 8px; flex-wrap: wrap; }
+        .inst-tabs button { border: 1px solid #9db4d1; background: #fff; color: #004684; border-radius: 16px; padding: 3px 12px; font-size: 13px; cursor: pointer; line-height: 1.4; }
+        .inst-tabs button.activo { background: #004684; color: #fff; border-color: #004684; }
+        .inst-caption { font-size: 13px; font-weight: 600; color: #1b1b1b; margin: 0 0 6px; line-height: 1.3; }
+        .inst-planta { display: none; max-width: 500px; margin: 40px auto 0; background: #ffffff; border: 1px solid #cfd8e3; border-radius: 8px; padding: 8px; }
+        .inst-planta svg { display: block; width: 100%; height: auto; }
+        .inst-planta .inst-vacio { margin: 18px 8px; color: #55677c; font-size: 14px; }
+        .inst-leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 4px 0 0; font-size: 12.5px; color: #1b1b1b; }
+        .inst-leyenda span { display: inline-flex; align-items: center; gap: 5px; }
+        .inst-leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; border: 1px solid #1F3864; }
+        .inst-aprox { font-size: 11.5px; color: #55677c; margin: 4px 0 0; }
+        .inst-nota { font-size: 15px; color: #1b1b1b; margin: 8px 0 0; line-height: 1.35; }
+        .inst-perfil { font-size: 14px; color: #1b1b1b; margin: 8px 0 0; padding: 7px 10px; border-radius: 6px; background: #eef3f9; line-height: 1.35; }
+        .inst-perfil.con-perfil { background: #fff1c9; }
+
+    
+        /* ===== Asistente como ventana emergente ===== */
+        .asi-fondo { display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1050; background: rgba(10, 30, 60, .55); align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+        .asi-fondo.abierto { display: flex; }
+        .asi-dialogo { zoom: 0.75; background: #fff; color: #1b1b1b; border-radius: 18px; width: 100%; max-width: 720px; max-height: calc((100vh - 32px) / 0.75); overflow-y: auto; padding: 28px 36px 26px; box-shadow: 0 24px 60px rgba(0, 30, 70, .35); font-size: 18.5px; text-align: left; }
+        .asi-cab { display: flex; align-items: center; justify-content: space-between; }
+        .asi-cab h6 { margin: 0; font-size: 29px; font-weight: 700; color: #004684; }
+        .asi-dialogo .asistente-cerrar { font-size: 36px; }
+        .asi-modos { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 6px 0 2px; }
+        .asi-modo { margin: 0; font-size: 18.5px; font-weight: 400; color: #1b1b1b; cursor: pointer; }
+        .asi-modo input { margin-right: 6px; transform: scale(1.25); }
+        .asi-bloque { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #c3cfdd; }
+        .asi-bloque:first-of-type { border-top: 0; }
+        .asi-titulo-bloque { font-size: 23px; font-weight: 700; color: #1b1b1b; }
+        .asi-dialogo label { font-size: 17.5px; font-weight: 600; margin-bottom: 4px; color: #1b1b1b; }
+        .asi-dialogo .asi-modo { font-weight: 400; font-size: 18.5px; }
+        .asi-dialogo .form-control { height: 54px; font-size: 20px; background: #fff; color: #1b1b1b; border: 1px solid #9db4d1; border-radius: 10px; padding: 6px 14px; }
+        .asi-dialogo .form-control:focus { border-color: #0d6efd; box-shadow: 0 0 0 3px rgba(13, 110, 253, .2); }
+        .asi-dialogo .asi-q { margin-top: 0; font-size: 23px; font-weight: 700; line-height: 1.25; }
+        .asi-dialogo .asi-sub { font-size: 17px; margin-bottom: 6px; color: #0f766e; }
+        .asi-dialogo .asistente-ayuda { font-size: 16px; line-height: 1.35; margin-top: 4px; color: #0f766e; font-weight: 500; }
+        .asi-dialogo .asi-rec { margin-bottom: 4px; background: #ca633b; color: #fff; font-weight: 700; border: 0; border-left: 8px solid #c74f20; box-shadow: 0 3px 10px rgba(217, 72, 15, .35); font-size: 18px; padding: 11px 14px; margin-top: 12px; }
+        .asi-dialogo .asi-opts { gap: 14px; margin-top: 4px; }
+        .asi-dialogo .asi-opt-body { padding: 13px 16px; border-radius: 12px; }
+        .asi-dialogo .asi-opt-body b { font-size: 20px; }
+        .asi-dialogo .asi-opt-body small { font-size: 16px; line-height: 1.35; margin-top: 4px; color: #0f766e; font-weight: 500; }
+        .asi-dialogo .asistente-guia { margin-top: 18px; font-size: 17.5px; color: #0f766e; background: #e6f6f3; border: 1px solid #8fd3c8; border-radius: 10px; padding: 9px 14px; }
+        .asi-dialogo .asistente-guia summary { color: #0f766e; font-weight: 700; }
+        .asi-dialogo .asi-ayuda-box { font-size: 17px; background: #fff; color: #134e4a; line-height: 1.5; padding: 12px 14px; }
+        .asi-dialogo .asistente-errores { font-size: 17.5px; padding: 10px 14px; }
+        .asi-calcular { margin-top: 18px; height: 56px; border-radius: 12px; font-weight: 600; font-size: 21px; position: sticky; bottom: 0; box-shadow: 0 -10px 14px -4px rgba(255, 255, 255, .95), 0 6px 16px rgba(13, 110, 253, .35); }
+        .asi-opt input:checked + .asi-opt-body { border-color: #0d6efd; background: #eaf2ff; }
+        .asi-dialogo.modo-directo .solo-guiado { display: none; }
+        .asi-dialogo:not(.modo-directo) .solo-directo { display: none; }
+        @media (max-width: 600px) {
+            .asi-dialogo { padding: 20px 18px 24px; font-size: 16px; }
+            .asi-cab h6 { font-size: 22px; }
+        }
+        /* Etiquetas de la ilustración: reflejan lo que se escribió en la ventana */
+        .contenedor-porton.con-asistente .alto-col { margin-left: -98px; width: 86px; }
+        .barra-ancho label, .barra-alto label { text-align: center; line-height: 1.2; }
     </style>
 </head>
 
@@ -630,8 +694,8 @@
                 <!-- Formulario -->
                 <div class="card">
                     <div class="card-header text-center">
-                        <h5>Ingresa los datos en metros (m) y kilogramos (kg)</h5>
-                        <h6>Esta calculadora funciona para un ancho máximo de 7.32 metros, un alto máximo de 2.7 metros y un peso máximo de 250 kilogramos</h6>
+                        <h5>Ingresa los datos en centímetros (cm) y kilogramos (kg)</h5>
+                        <h6>Esta calculadora funciona para un ancho máximo de 732 centímetros, un alto máximo de 270 centímetros y un peso máximo de 250 kilogramos</h6>
                     </div>
 
                     <div class="card-body">
@@ -640,138 +704,29 @@
                             {% for e in errores %}<div>{{ e }}</div>{% endfor %}
                         </div>
                         {% endif %}
-                        <form method="POST" action="/calcular" onsubmit="return validarFormulario()">
+                        <form id="form-calculo" method="POST" action="/calcular" onsubmit="return validarFormulario()">
 
                             <input type="hidden" id="tipo_porton" name="tipo_porton" value="spazi">
 
                             <div class="form-group">
                                 <label>Ancho:</label>
-                                <input type="number" step="any" class="form-control" id="ancho" name="ancho" placeholder="Ancho (m)">
+                                <input type="number" step="any" class="form-control" id="ancho" name="ancho" placeholder="Ancho (cm)">
                             </div>
 
                             <div class="form-group">
                                 <label>Alto:</label>
-                                <input type="number" step="any" class="form-control" id="alto" name="alto" placeholder="Alto (m)">
+                                <input type="number" step="any" class="form-control" id="alto" name="alto" placeholder="Alto (cm)">
                             </div>
 
                             <!-- ===================== ASISTENTE DE MEDIDAS (levantamiento) ===================== -->
                             <div class="form-group mb-3">
                                 <button type="button" class="btn btn-link btn-link-asistente" onclick="abrirAsistente()">
-                                    📐 ¿Tienes las medidas del levantamiento? Calcula aquí el ancho y alto finales
+                                    📐 ¿Tienes las medidas del hueco? Calcula aquí el ancho y alto del portón
                                 </button>
                             </div>
 
                             <div id="asistente-resumen" class="asistente-resumen" style="display: none;"></div>
 
-                            <div id="modal-asistente" class="modal-asistente" onclick="if (event.target === this) cerrarAsistente()">
-                            <div id="panel-asistente" class="asistente-box" role="dialog" aria-modal="true" aria-label="Asistente de medidas">
-                                <input type="hidden" id="asistente_usado" name="asistente_usado" value="">
-
-                                <div class="asistente-cabecera">
-                                    <h6>Asistente de medidas</h6>
-                                    <button type="button" class="asistente-cerrar" aria-label="Cerrar" title="Cerrar" onclick="cerrarAsistente()">&times;</button>
-                                    <div class="w-100">
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="radio" name="modo" id="modo-guiado" value="guiado" checked onchange="cambiarModoAsistente()">
-                                            <label class="form-check-label" for="modo-guiado">Guiado</label>
-                                        </div>
-                                        <div class="form-check form-check-inline mr-0">
-                                            <input class="form-check-input" type="radio" name="modo" id="modo-directo" value="directo" onchange="cambiarModoAsistente()">
-                                            <label class="form-check-label" for="modo-directo">Directo</label>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Claro -->
-                                <div class="asistente-seccion">
-                                    <div class="form-row">
-                                        <div class="form-group col-6 mb-0">
-                                            <label>Ancho del claro (m):</label>
-                                            <input type="number" step="any" class="form-control" id="claro_ancho" name="claro_ancho" placeholder="Ej. 3.09">
-                                        </div>
-                                        <div class="form-group col-6 mb-0">
-                                            <label>Alto del claro (m):</label>
-                                            <input type="number" step="any" class="form-control" id="claro_alto" name="claro_alto" placeholder="Ej. 2.41">
-                                        </div>
-                                    </div>
-                                    <span class="asistente-ayuda">Alto: del piso a la parte de abajo de la trabe (o al techo si no hay trabe).</span>
-                                </div>
-
-                                <!-- Modo guiado -->
-                                <div id="asistente-guiado" class="asistente-seccion">
-                                    <div class="form-row">
-                                        <div class="col-6">
-                                            <label class="d-block">¿Columnas o muros propios?</label>
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input" type="radio" name="tiene_columnas" id="columnas-si" value="si" onchange="mostrarColumnas()">
-                                                <label class="form-check-label" for="columnas-si">Sí</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input" type="radio" name="tiene_columnas" id="columnas-no" value="no" onchange="mostrarColumnas()">
-                                                <label class="form-check-label" for="columnas-no">No</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-6">
-                                            <label class="d-block">¿Trabe o cadena arriba?</label>
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input" type="radio" name="tiene_trabe" id="trabe-si" value="si" onchange="mostrarTrabe()">
-                                                <label class="form-check-label" for="trabe-si">Sí</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input" type="radio" name="tiene_trabe" id="trabe-no" value="no" onchange="mostrarTrabe()">
-                                                <label class="form-check-label" for="trabe-no">No</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <span class="asistente-ayuda">Sin columnas ni muros: entre paredes (chambranas). Con columnas o muros: por dentro.</span>
-
-                                    <div id="grupo-trabe" class="mt-2" style="display: none;">
-                                        <label>Altura de la trabe (cm):</label>
-                                        <input type="number" step="any" class="form-control" id="altura_trabe_cm" name="altura_trabe_cm" placeholder="Ej. 28">
-                                    </div>
-                                </div>
-
-                                <!-- Modo directo -->
-                                <div id="asistente-directo" class="asistente-seccion" style="display: none;">
-                                    <div class="form-row">
-                                        <div class="col-6">
-                                            <label>Tipo de instalación:</label>
-                                            <select class="form-control" id="tipo_instalacion_directo" name="tipo_instalacion_directo" onchange="mostrarColumnas()">
-                                                <option value="">Selecciona...</option>
-                                                <option value="entre_paredes">Entre paredes</option>
-                                                <option value="por_dentro">Por dentro</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-6">
-                                            <label>Antepecho (cm):</label>
-                                            <input type="number" step="any" class="form-control" id="antepecho_directo_cm" name="antepecho_directo_cm" placeholder="0 si no lleva">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Ancho de las columnas o muros propios (instalación por dentro) -->
-                                <div id="asistente-columnas" class="asistente-seccion" style="display: none;">
-                                    <div class="form-row">
-                                        <div class="col-6">
-                                            <label>Columna izquierda (cm):</label>
-                                            <input type="number" step="any" class="form-control" id="columna_izq_cm" name="columna_izq_cm" placeholder="Ancho en cm">
-                                        </div>
-                                        <div class="col-6">
-                                            <label>Columna derecha (cm):</label>
-                                            <input type="number" step="any" class="form-control" id="columna_der_cm" name="columna_der_cm" placeholder="Ancho en cm">
-                                        </div>
-                                    </div>
-                                    <span class="asistente-ayuda">Cada columna o muro debe medir al menos 7 cm. Si mide menos, se agrega un perfil para completarlo.</span>
-                                </div>
-
-                                <button type="button" class="btn btn-light btn-sm btn-block mt-2" onclick="calcularAsistente()">
-                                    Calcular medidas finales
-                                </button>
-
-                                <div id="asistente-errores" class="asistente-errores" style="display: none;"></div>
-                            </div>
-                            </div>
-                            <!-- ===================== FIN ASISTENTE DE MEDIDAS ===================== -->
 
                             <div class="form-group" id="grupo-peso" style="display: none;">
                                 <label>Peso (kg):</label>
@@ -794,24 +749,48 @@
                 <div class="guia-medidas">
 
 
-                    <div class="contenedor-porton">
+                    <div class="contenedor-porton" id="contenedor-porton">
 
                         <!-- Barra ancho -->
                         <div class="barra-ancho">
-                            <label>Ancho</label>
+                            <div class="fila-etiqueta">
+                                <label id="lbl-ancho">Ancho</label>
+                            </div>
                             <div class="linea-ancho"></div>
                         </div>
 
                         <!-- Barra alto -->
                         <div class="barra-alto">
                             <div class="linea-alto"></div>
-                            <label>Alto</label>
+                            <div class="alto-col">
+                                <label id="lbl-alto">Alto</label>
+                            </div>
                         </div>
 
                         <img 
                             src="https://grupospazi.mx/wp-content/uploads/2025/12/porton-ascendente-blaco-marco-blanco-2.png"
                             alt="Guía visual del portón">
 
+                        <!-- Capa del asistente: trabe, antepecho, chambranas y perfil sobre la misma foto -->
+                        <div class="ov" id="ov-frente" aria-hidden="true"></div>
+
+                    </div>
+
+                    <!-- Vistas en planta (solo con el asistente activo; reemplazan a la foto mientras se ven) -->
+                    <div id="inst-planta" class="inst-planta"></div>
+
+                    <!-- Controles del asistente bajo la ilustración -->
+                    <div id="inst-controles" class="inst-controles">
+                        <div class="inst-tabs" role="tablist" aria-label="Vista del dibujo">
+                            <button type="button" class="activo" data-vista="frente" onclick="cambiarVistaInstalacion('frente')">Frente</button>
+                            <button type="button" data-vista="planta_cerrado" onclick="cambiarVistaInstalacion('planta_cerrado')">Planta · cerrado</button>
+                            <button type="button" data-vista="planta_abierto" onclick="cambiarVistaInstalacion('planta_abierto')">Planta · abierto</button>
+                        </div>
+                        <p id="inst-caption" class="inst-caption"></p>
+                        <div id="inst-leyenda" class="inst-leyenda"></div>
+                        <p id="inst-aprox" class="inst-aprox">Dibujo de referencia: las proporciones son aproximadas.</p>
+                        <p id="inst-nota" class="inst-nota" style="display: none;"></p>
+                        <p id="inst-perfil" class="inst-perfil" style="display: none;"></p>
                     </div>
 
                     <p class="texto-ayuda">
@@ -821,20 +800,6 @@
 
                 </div>
 
-                <!-- ===================== TIPO DE INSTALACIÓN (solo después de calcular con el asistente) ===================== -->
-                <div id="tarjeta-instalacion" class="tarjeta-inst" data-sel="">
-                    <h6>Tipo de instalación</h6>
-                    <div class="inst-tabs" role="tablist" aria-label="Vista del dibujo">
-                        <button type="button" class="activo" data-vista="frente" onclick="cambiarVistaInstalacion('frente')">Frente</button>
-                        <button type="button" data-vista="planta_cerrado" onclick="cambiarVistaInstalacion('planta_cerrado')">Planta · cerrado</button>
-                        <button type="button" data-vista="planta_abierto" onclick="cambiarVistaInstalacion('planta_abierto')">Planta · abierto</button>
-                    </div>
-                    <p id="inst-caption" class="inst-caption"></p>
-                    <div id="inst-dibujo"></div>
-                    <p id="inst-nota" class="inst-nota"></p>
-                    <p id="inst-perfil" class="inst-perfil" style="display: none;"></p>
-                </div>
-                <!-- ===================== FIN TIPO DE INSTALACIÓN ===================== -->
 
 
             </div>
@@ -844,6 +809,138 @@
 
 
 
+
+    <!-- ===================== ASISTENTE DE MEDIDAS (ventana emergente) ===================== -->
+    <div id="panel-asistente" class="asi-fondo" role="dialog" aria-modal="true" aria-labelledby="asi-titulo">
+        <div class="asi-dialogo" id="asi-dialogo">
+            <input type="hidden" id="asistente_usado" name="asistente_usado" value="" form="form-calculo">
+
+            <div class="asi-cab">
+                <h6 id="asi-titulo">Calcula el ancho y alto del portón</h6>
+                <button type="button" class="asistente-cerrar" aria-label="Cerrar asistente" title="Cerrar" onclick="cerrarAsistente()">&times;</button>
+            </div>
+
+            <div class="asi-modos">
+                <label class="asi-modo" for="modo-guiado">
+                    <input type="radio" name="modo" id="modo-guiado" value="guiado" checked onchange="cambiarModoAsistente()" form="form-calculo"> Guiado (recomendado)
+                </label>
+                <label class="asi-modo" for="modo-directo">
+                    <input type="radio" name="modo" id="modo-directo" value="directo" onchange="cambiarModoAsistente()" form="form-calculo"> Ya sé qué lleva
+                </label>
+            </div>
+
+            <!-- Medidas del hueco (claro) -->
+            <div class="asi-bloque">
+                <div class="asi-titulo-bloque">Medidas del hueco</div>
+                <div class="asi-sub">Escribe las medidas que te dio el cliente o el instalador, en centímetros.</div>
+                <div class="form-row">
+                    <div class="form-group col-6 mb-1">
+                        <label for="claro_ancho">Ancho del claro (cm)</label>
+                        <input type="number" step="any" class="form-control" id="claro_ancho" name="claro_ancho" placeholder="Ej. 309" form="form-calculo">
+                        <span class="asistente-ayuda">De pared a pared.</span>
+                    </div>
+                    <div class="form-group col-6 mb-1">
+                        <label for="claro_alto">Alto del claro (cm)</label>
+                        <input type="number" step="any" class="form-control" id="claro_alto" name="claro_alto" placeholder="Ej. 241" form="form-calculo">
+                        <span class="asistente-ayuda">Del piso a abajo de la trabe (o al techo).</span>
+                    </div>
+                </div>
+                <div class="asi-rec">💡 <span>Recomendación: pide que las medidas y fotos se tomen desde adentro del lugar, mirando hacia la calle.</span></div>
+            </div>
+
+            <!-- Guiado: muro o columna -->
+            <div class="asi-bloque solo-guiado">
+                <div class="asi-q">¿Hay muro o columna a los lados del hueco?</div>
+                <div class="asi-sub">Donde se pueda fijar el portón.</div>
+                <div class="asi-opts">
+                    <label class="asi-opt" for="columnas-si">
+                        <input type="radio" name="tiene_columnas" id="columnas-si" value="si" onchange="mostrarColumnas()" form="form-calculo">
+                        <span class="asi-opt-body"><b>🧱 Sí, hay</b><small>Se fija ahí. Instalación por dentro.</small></span>
+                    </label>
+                    <label class="asi-opt" for="columnas-no">
+                        <input type="radio" name="tiene_columnas" id="columnas-no" value="no" onchange="mostrarColumnas()" form="form-calculo">
+                        <span class="asi-opt-body"><b>🔧 No hay</b><small>Con chambranas. Entre paredes.</small></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Directo: tipo de instalación -->
+            <div class="asi-bloque solo-directo">
+                <label for="tipo_instalacion_directo">Tipo de instalación</label>
+                <select class="form-control" id="tipo_instalacion_directo" name="tipo_instalacion_directo" onchange="mostrarColumnas()" form="form-calculo">
+                    <option value="">Selecciona...</option>
+                    <option value="entre_paredes">Entre paredes (sin muro ni columna a los lados)</option>
+                    <option value="por_dentro">Por dentro (con muro o columna a los lados)</option>
+                </select>
+            </div>
+
+            <!-- Ancho de las columnas o muros (solo instalación por dentro) -->
+            <div id="asistente-columnas" class="asi-bloque" style="display: none;">
+                <div class="form-row">
+                    <div class="form-group col-6 mb-1">
+                        <label for="columna_izq_cm">Muro o columna izquierdo (cm)</label>
+                        <input type="number" step="any" class="form-control" id="columna_izq_cm" name="columna_izq_cm" placeholder="Ancho en cm" form="form-calculo">
+                    </div>
+                    <div class="form-group col-6 mb-1">
+                        <label for="columna_der_cm">Muro o columna derecho (cm)</label>
+                        <input type="number" step="any" class="form-control" id="columna_der_cm" name="columna_der_cm" placeholder="Ancho en cm" form="form-calculo">
+                    </div>
+                </div>
+                <span class="asistente-ayuda">Debe medir al menos 7 cm; si mide menos, se agrega un perfil de relleno.</span>
+            </div>
+
+            <!-- Guiado: trabe -->
+            <div class="asi-bloque solo-guiado">
+                <div class="asi-q">¿Hay trabe arriba del hueco?</div>
+                <div class="asi-sub">Baja del techo, justo sobre el portón.</div>
+                <div class="asi-opts">
+                    <label class="asi-opt" for="trabe-no">
+                        <input type="radio" name="tiene_trabe" id="trabe-no" value="no" onchange="mostrarTrabe()" form="form-calculo">
+                        <span class="asi-opt-body"><b>✖ No hay trabe</b><small>Se agrega antepecho de 35 cm.</small></span>
+                    </label>
+                    <label class="asi-opt" for="trabe-si">
+                        <input type="radio" name="tiene_trabe" id="trabe-si" value="si" onchange="mostrarTrabe()" form="form-calculo">
+                        <span class="asi-opt-body"><b>▬ Sí hay trabe</b><small>Captura cuánto mide de alto.</small></span>
+                    </label>
+                </div>
+                <div id="grupo-trabe" style="display: none;">
+                    <label for="altura_trabe_cm">Alto de la trabe (cm)</label>
+                    <input type="number" step="any" class="form-control" id="altura_trabe_cm" name="altura_trabe_cm" placeholder="Ej. 28" form="form-calculo" style="max-width: 160px;">
+                    <span class="asistente-ayuda">Cuánto baja la trabe, medido hacia el piso.</span>
+                </div>
+            </div>
+
+            <!-- Directo: antepecho y trabe -->
+            <div class="asi-bloque solo-directo">
+                <div class="form-row">
+                    <div class="form-group col-6 mb-1">
+                        <label for="antepecho_directo_cm">Antepecho a fabricar (cm)</label>
+                        <input type="number" step="any" class="form-control" id="antepecho_directo_cm" name="antepecho_directo_cm" placeholder="0 si no lleva" form="form-calculo">
+                    </div>
+                    <div class="form-group col-6 mb-1">
+                        <label for="altura_trabe_directo_cm">Trabe que ya existe (cm)</label>
+                        <input type="number" step="any" class="form-control" id="altura_trabe_directo_cm" name="altura_trabe_directo_cm" placeholder="0 si no hay" form="form-calculo">
+                    </div>
+                </div>
+                <span class="asistente-ayuda">Trabe + antepecho deben sumar mínimo 35 cm.</span>
+            </div>
+
+            <details class="asistente-guia">
+                <summary>¿Cómo medir? ¿Qué significa cada cosa?</summary>
+                <div class="asi-ayuda-box">
+                    <b>Claro:</b> el hueco o espacio vacío donde irá el portón.<br>
+                    <b>Trabe:</b> la viga o cadena que baja del techo, arriba del hueco.<br>
+                    <b>Antepecho:</b> pieza fija que se pone arriba del portón para completar los 35 cm que debe haber arriba (motor y flecha). Si la trabe mide menos de 35 cm, el antepecho es lo que falta.<br>
+                    <b>Chambranas:</b> perfiles que se ponen a los lados cuando no hay muro ni columna donde fijar el portón.
+                </div>
+                <a href="{{ url_for('static', filename='img/ayuda_medidas.png') }}" target="_blank" rel="noopener" title="Toca para verla en grande"><img src="{{ url_for('static', filename='img/ayuda_medidas.png') }}" alt="Cómo medir el alto del claro: sin trabe, trabe menor a 35 cm y trabe de 35 cm o más" style="width:100%;height:auto;margin-top:8px;border:1px solid #8fd3c8;border-radius:8px;"></a><div style="font-size:15px;color:#0f766e;margin-top:4px;">Toca la imagen para verla en grande.</div>
+            </details>
+
+            <div id="asistente-errores" class="asistente-errores" style="display: none;"></div>
+            <button type="button" class="btn btn-primary btn-block asi-calcular" id="btn-calcular" onclick="calcularDesdePopup()">Calcular medidas finales</button>
+        </div>
+    </div>
+    <!-- ===================== FIN ASISTENTE DE MEDIDAS ===================== -->
 
     <!-- ------------------------------------------------------------------------------------------------------------------------------------------ -->
     <script>
@@ -876,20 +973,31 @@
         }
 
         // ===================== ASISTENTE DE MEDIDAS (levantamiento) =====================
-        // El cálculo NO se hace aquí: se consulta a /asistente/calcular (levantamiento.py),
+        // El cálculo OFICIAL no se hace aquí: se consulta a /asistente/calcular (levantamiento.py),
         // el mismo código que vuelve a ejecutar /calcular al generar. Así no hay reglas duplicadas.
+        // Lo único que se calcula en el navegador es la VISTA PREVIA del dibujo mientras se responde
+        // (para que la ilustración reaccione); al calcular, el dibujo se reemplaza por lo que
+        // devuelve el servidor.
 
-        function abrirAsistente() {
-            document.getElementById("modal-asistente").classList.add("abierto");
-            const primero = document.getElementById("claro_ancho");
-            if (primero) { primero.focus(); }
-        }
+        // Constantes SOLO para la vista previa (las reglas reales viven en antepecho.py / instalacion.py)
+        const PREV = { ANTEPECHO_MIN: 35, COLUMNA_MIN: 7, CHAMBRANA: 3.5, ANCHO_DEF: 300, ALTO_DEF: 240 };
 
-        // ===== Dibujo del tipo de instalación (paleta del documento de producción) =====
+        // Paleta del documento de producción
         const INST_C = { pared: "#FBE5D6", paredBorde: "#2F5597", panel: "#BDD7EE", panelUlt: "#B4C7E7",
                          linea: "#2F5597", chambrana: "#4472C4", antepecho: "#8FB4E3", contorno: "#1F3864", perfil: "#FFC000", perfilBorde: "#B07800" };
-        let instEstado = { tipo: "", remate: "trabe", perfil: null, vista: "frente" };
 
+        let instVista = "frente";
+        let calculoConfirmado = null;   // estado dibujado con lo que devolvió el servidor
+        let firmaUltimoCalculo = null;
+
+        function $id(id) { return document.getElementById(id); }
+        function numVal(id) { const v = parseFloat($id(id).value); return isNaN(v) ? null : v; }
+        function fmtCm(n) { return String(Math.round(n * 100) / 100); }
+
+        function asistenteAbierto() { return $id("panel-asistente").classList.contains("abierto"); }
+        function asistenteActivo() { return asistenteAbierto() || $id("asistente_usado").value === "si"; }
+
+        // ---------- Helpers de dibujo en planta (SVG) ----------
         function instRect(x, y, w, h, fill, stroke, sw) {
             return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '"' +
                    (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 1) + '"' : '') + '/>';
@@ -904,7 +1012,6 @@
             }
             return r;
         }
-
         function instBloquePaneles(x, y, w, h) {
             let o = "";
             const n = 5, alto = h / n;
@@ -913,46 +1020,6 @@
             }
             return o + instRect(x, y, w, h, "none", INST_C.contorno, 1.2);
         }
-
-        function instSvgFrente(e) {
-            const L = 20, R = 280, WW = 24, TOP = 8, BOT = 168, REM = 34, CH = 7;
-            const y0 = TOP + REM, pd = e.tipo === "por_dentro";
-            const lp = instLadosConPerfil(e.perfil);
-            let o = "";
-            o += instRect(L, TOP, WW, BOT - TOP, INST_C.pared, INST_C.paredBorde, 1);
-            o += instRect(R - WW, TOP, WW, BOT - TOP, INST_C.pared, INST_C.paredBorde, 1);
-            if (pd) {
-                o += instBloquePaneles(L + WW - 4, y0, (R - WW + 4) - (L + WW - 4), BOT - y0);
-                const yp = TOP + (e.remate === "trabe" ? REM : e.remate === "trabe_antepecho" ? 14 : 0);
-                if (lp.izquierda) { o += instRect(L + WW - 10, yp, 6, BOT - yp, INST_C.perfil, INST_C.perfilBorde, 1); }
-                if (lp.derecha) { o += instRect(R - WW + 4, yp, 6, BOT - yp, INST_C.perfil, INST_C.perfilBorde, 1); }
-            } else {
-                o += instRect(L + WW, y0, CH, BOT - y0, INST_C.chambrana, INST_C.contorno, 0.8);
-                o += instRect(R - WW - CH, y0, CH, BOT - y0, INST_C.chambrana, INST_C.contorno, 0.8);
-                o += instBloquePaneles(L + WW + CH, y0, (R - WW - CH) - (L + WW + CH), BOT - y0);
-            }
-            // Remate superior: la trabe (concreto, color pared) cruza completa sobre las columnas;
-            // el antepecho (azul) va solo de columna a columna: cubre las chambranas (entre paredes)
-            // o mide lo mismo que los paneles (por dentro), sin tapar las columnas.
-            const ax = pd ? L + WW - 4 : L + WW, aw = pd ? (R - WW + 4) - (L + WW - 4) : (R - WW) - (L + WW);
-            if (e.remate === "trabe") {
-                o += instRect(L, TOP, R - L, REM, INST_C.pared, INST_C.paredBorde, 1);
-                o += instTxt(150, TOP + 21, "Trabe", 10);
-            } else if (e.remate === "trabe_antepecho") {
-                o += instRect(L, TOP, R - L, 14, INST_C.pared, INST_C.paredBorde, 1);
-                o += instTxt(150, TOP + 11, "Trabe", 9);
-                o += instRect(ax, TOP + 14, aw, REM - 14, INST_C.antepecho, INST_C.contorno, 1.4);
-                o += instTxt(150, TOP + 28, "Antepecho", 10, "#10294d");
-            } else {
-                o += instRect(ax, TOP, aw, REM, INST_C.antepecho, INST_C.contorno, 1.4);
-                o += instTxt(150, TOP + 21, "Antepecho", 10, "#10294d");
-            }
-            if (!pd) { o += instTxt(L + WW + 4, BOT + 12, "Chambrana", 8); o += instTxt(R - WW - 4, BOT + 12, "Chambrana", 8); }
-            if (pd && lp.izquierda) { o += instTxt(L + WW - 7, BOT + 12, "Perfil", 8, "#8a5a00"); }
-            if (pd && lp.derecha) { o += instTxt(R - WW + 7, BOT + 12, "Perfil", 8, "#8a5a00"); }
-            return '<svg viewBox="0 0 300 184" role="img" aria-label="Vista de frente">' + o + '</svg>';
-        }
-
         function instSvgPlanta(e, abierto) {
             const L = 20, R = 280, WW = 24, TOP = 6, BOT = 150, CH = 8;
             const pd = e.tipo === "por_dentro";
@@ -982,63 +1049,184 @@
             return '<svg viewBox="0 0 300 168" role="img" aria-label="Vista en planta">' + o + '</svg>';
         }
 
-        function instCaption(e) {
-            const lugar = e.tipo === "por_dentro" ? "por dentro" : "entre paredes";
-            if (e.vista === "frente") {
-                let con = e.remate === "trabe" ? "trabe frontal"
-                        : e.remate === "trabe_antepecho" ? "trabe frontal y antepecho horizontal"
-                        : "antepecho horizontal";
-                if (e.tipo !== "por_dentro") { con += " y chambranas verticales"; }
-                return "Portón seccional cerrado instalado " + lugar + ", vista de frente con " + con;
-            }
-            const estado = e.vista === "planta_abierto" ? "abierto" : "cerrado";
-            return "Portón seccional " + estado + " instalado " + lugar + ", vista en planta" +
-                   (e.tipo !== "por_dentro" && estado === "cerrado" ? " con chambranas verticales instaladas" : "");
+        // ---------- Capa sobre la foto (vista de frente) ----------
+        // La foto representa el CLARO de la obra: arriba va la trabe / antepecho, a los lados las
+        // chambranas (entre paredes) o el perfil (por dentro). Todo en % del tamaño de la foto.
+        function ovDiv(cls, l, t, w, h) {
+            return '<div class="ov-b ' + cls + '" style="left:' + l + '%;top:' + t + '%;width:' + w + '%;height:' + h + '%"></div>';
         }
 
-        function dibujarInstalacion() {
-            const e = instEstado;
-            if (!e.tipo) { return; }
-            document.getElementById("inst-caption").textContent = instCaption(e);
-            document.getElementById("inst-dibujo").innerHTML =
-                e.vista === "frente" ? instSvgFrente(e) : instSvgPlanta(e, e.vista === "planta_abierto");
-            document.querySelectorAll("#tarjeta-instalacion .inst-tabs button").forEach(function (b) {
-                b.classList.toggle("activo", b.getAttribute("data-vista") === e.vista);
+        function medidasRemate(e) {
+            // alturas (cm) de la trabe y del antepecho que se dibujan arriba
+            let trabe = 0, ante = 0;
+            if (e.remate === "trabe") { trabe = e.trabe_cm > 0 ? e.trabe_cm : PREV.ANTEPECHO_MIN; }
+            else if (e.remate === "trabe_antepecho") { trabe = e.trabe_cm || 0; ante = e.antepecho_cm || 0; }
+            else if (e.remate === "antepecho") { ante = e.antepecho_cm || 0; }
+            return { trabe: trabe, ante: ante };
+        }
+
+        function ovFrente(e) {
+            const cw = e.claro_ancho_cm > 0 ? e.claro_ancho_cm : PREV.ANCHO_DEF;
+            const m = medidasRemate(e);
+            // El claro se mide hasta abajo de la trabe: lo dibujado es claro + trabe
+            const ch = (e.claro_alto_cm > 0 ? e.claro_alto_cm : PREV.ALTO_DEF) + m.trabe;
+            // alto visual mínimo para que una pieza chica (p. ej. 7 cm) se siga viendo
+            const vis = function (cm) { return cm > 0 ? Math.min(30, Math.max(5, cm / ch * 100)) : 0; };
+            const hT = vis(m.trabe), hA = vis(m.ante);
+            const pd = e.tipo === "por_dentro";
+            let o = "";
+            if (hT > 0) { o += ovDiv("ov-trabe", 0, 0, 100, hT); }
+            if (hA > 0) { o += ovDiv("ov-ante", 0, hT, 100, hA); }
+            const yAbajo = hT + hA;
+            if (e.tipo === "entre_paredes") {
+                const w = Math.max(3, PREV.CHAMBRANA / cw * 100);
+                o += ovDiv("ov-cham", 0, yAbajo, w, 100 - yAbajo);
+                o += ovDiv("ov-cham", 100 - w, yAbajo, w, 100 - yAbajo);
+            } else if (pd) {
+                const lp = e.perfil && e.perfil.aplica && e.perfil.lados ? e.perfil.lados : [];
+                lp.forEach(function (l) {
+                    if (!l.necesita) { return; }
+                    const w = Math.max(3, (l.perfil_cm || 0) / cw * 100);
+                    const arriba = e.remate === "antepecho" ? 0 : hT;      // el perfil nace bajo la trabe
+                    const x = l.lado === "izquierda" ? 0 : 100 - w;
+                    o += ovDiv("ov-perfil", x, arriba, w, 100 - arriba);
+                });
+            }
+            return o;
+        }
+
+        function leyendaFrente(e) {
+            const m = medidasRemate(e);
+            const items = [];
+            function sw(color, texto) { items.push('<span><i style="background:' + color + '"></i>' + texto + '</span>'); }
+            if (m.trabe > 0) { sw(INST_C.pared, "Trabe" + (e.trabe_cm > 0 ? " " + fmtCm(e.trabe_cm) + " cm" : "")); }
+            if (m.ante > 0) { sw(INST_C.antepecho, "Antepecho (pieza fija) " + fmtCm(m.ante) + " cm"); }
+            if (e.tipo === "entre_paredes") { sw(INST_C.chambrana, "Chambranas (perfiles laterales)"); }
+            const lp = instLadosConPerfil(e.perfil);
+            if (lp.izquierda || lp.derecha) { sw(INST_C.perfil, "Perfil de relleno"); }
+            return items.join("");
+        }
+
+        function instCaption(e) {
+            if (!e.tipo) { return "Responde las preguntas del asistente y aquí verás cómo queda la instalación."; }
+            const lugar = e.tipo === "por_dentro" ? "por dentro (se fija en los muros o columnas)" : "entre paredes (con chambranas)";
+            const lados = e.tipo !== "por_dentro" ? " y chambranas a los lados" : "";
+            if (instVista === "frente") {
+                if (!e.remate) { return "Vista de frente · instalación " + lugar; }
+                const arriba = e.remate === "trabe" ? "trabe arriba"
+                             : e.remate === "trabe_antepecho" ? "trabe y antepecho arriba"
+                             : "antepecho arriba";
+                return "Vista de frente · instalación " + lugar + ", con " + arriba + lados;
+            }
+            const estado = instVista === "planta_abierto" ? "abierto" : "cerrado";
+            return "Vista desde arriba · portón " + estado + ", instalación " + lugar +
+                   (e.tipo !== "por_dentro" && estado === "cerrado" ? ", con las chambranas a los lados" : "");
+        }
+
+        // ---------- Estado a dibujar ----------
+        // Vista previa: se arma con lo que ya se respondió en el panel.
+        function estadoVistaPrevia() {
+            const guiado = $id("modo-guiado").checked;
+            let tipo = "", remate = null, trabeCm = 0, anteCm = 0;
+            if (guiado) {
+                if ($id("columnas-si").checked) { tipo = "por_dentro"; }
+                else if ($id("columnas-no").checked) { tipo = "entre_paredes"; }
+                if ($id("trabe-no").checked) { remate = "antepecho"; anteCm = PREV.ANTEPECHO_MIN; }
+                else if ($id("trabe-si").checked) {
+                    const t = numVal("altura_trabe_cm");
+                    if (t !== null && t >= 0) {
+                        trabeCm = t;
+                        anteCm = Math.max(0, PREV.ANTEPECHO_MIN - t);
+                        remate = anteCm <= 0 ? "trabe" : (t > 0 ? "trabe_antepecho" : "antepecho");
+                    }
+                }
+            } else {
+                tipo = $id("tipo_instalacion_directo").value;
+                const a = numVal("antepecho_directo_cm");
+                const td = numVal("altura_trabe_directo_cm");
+                if (a !== null && a >= 0) {
+                    anteCm = a; trabeCm = td !== null && td > 0 ? td : 0;
+                    remate = a > 0 ? (trabeCm > 0 ? "trabe_antepecho" : "antepecho") : "trabe";
+                }
+            }
+            let perfil = { aplica: false, lados: [] };
+            if (tipo === "por_dentro") {
+                perfil = { aplica: true, lados: [] };
+                [["izquierda", "columna_izq_cm"], ["derecha", "columna_der_cm"]].forEach(function (p) {
+                    const v = numVal(p[1]);
+                    const falta = v !== null && v >= 0 ? Math.max(0, PREV.COLUMNA_MIN - v) : 0;
+                    perfil.lados.push({ lado: p[0], necesita: falta > 0, perfil_cm: falta });
+                });
+            }
+            return { tipo: tipo, remate: remate, trabe_cm: trabeCm, antepecho_cm: anteCm, perfil: perfil,
+                     claro_ancho_cm: numVal("claro_ancho"), claro_alto_cm: numVal("claro_alto") };
+        }
+
+        function estadoDesdeServidor(res) {
+            return { tipo: res.tipo_instalacion.clave, remate: res.remate, trabe_cm: res.antepecho.trabe_cm || 0,
+                     antepecho_cm: res.antepecho.medida_cm || 0, perfil: res.perfil,
+                     claro_ancho_cm: res.claro_ancho_cm, claro_alto_cm: res.claro_alto_cm };
+        }
+
+        // ---------- Ilustración ----------
+        function refrescarIlustracion() {
+            const activo = asistenteActivo();
+            const cont = $id("contenedor-porton"), planta = $id("inst-planta"), controles = $id("inst-controles");
+            const lblAncho = $id("lbl-ancho"), lblAlto = $id("lbl-alto");
+
+            controles.style.display = activo ? "block" : "none";
+            cont.classList.toggle("con-asistente", activo);
+            const va = numVal("claro_ancho"), vh = numVal("claro_alto");
+            lblAncho.textContent = activo ? ("Ancho del claro" + (va ? ": " + fmtCm(va) + " cm" : "")) : "Ancho";
+            if (activo) { lblAlto.innerHTML = "Alto del claro" + (vh ? "<br>" + fmtCm(vh) + " cm" : ""); } else { lblAlto.textContent = "Alto"; }
+
+            if (!activo) {
+                cont.style.display = "";
+                planta.style.display = "none";
+                $id("ov-frente").innerHTML = "";
+                return;
+            }
+
+            const e = calculoConfirmado || estadoVistaPrevia();
+            const frente = instVista === "frente";
+            cont.style.display = frente ? "" : "none";
+            planta.style.display = frente ? "none" : "block";
+
+            if (frente) {
+                $id("ov-frente").innerHTML = ovFrente(e);
+                $id("inst-leyenda").innerHTML = leyendaFrente(e);
+            } else {
+                $id("inst-leyenda").innerHTML = "";
+                planta.innerHTML = e.tipo
+                    ? instSvgPlanta(e, instVista === "planta_abierto")
+                    : '<p class="inst-vacio">Responde si el lugar tiene columnas o muros propios para ver la vista en planta.</p>';
+            }
+            $id("inst-caption").textContent = instCaption(e);
+            document.querySelectorAll("#inst-controles .inst-tabs button").forEach(function (b) {
+                b.classList.toggle("activo", b.getAttribute("data-vista") === instVista);
             });
         }
 
         function cambiarVistaInstalacion(vista) {
-            instEstado.vista = vista;
-            dibujarInstalacion();
+            instVista = vista;
+            refrescarIlustracion();
         }
 
-        // Muestra (o esconde) la tarjeta del tipo de instalación. Solo se muestra con un cálculo confirmado.
-        function marcarInstalacion(clave, texto, perfil, remate) {
-            const tarjeta = document.getElementById("tarjeta-instalacion");
-            tarjeta.setAttribute("data-sel", clave || "");
-            tarjeta.style.display = clave ? "block" : "none";
-            document.getElementById("inst-nota").textContent = texto || "";
-            const cajaPerfil = document.getElementById("inst-perfil");
-            const hayPerfil = !!(clave && perfil && perfil.aplica);
-            cajaPerfil.style.display = hayPerfil ? "block" : "none";
-            cajaPerfil.textContent = hayPerfil ? perfil.texto : "";
-            cajaPerfil.classList.toggle("con-perfil", hayPerfil && !!perfil.necesita);
-            if (clave) {
-                instEstado = { tipo: clave, remate: remate || "trabe", perfil: perfil || null, vista: "frente" };
-                dibujarInstalacion();
-                try { tarjeta.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) { /* sin desplazamiento */ }
-            }
+        // ---------- Abrir / cerrar el panel ----------
+        function abrirAsistente() {
+            $id("panel-asistente").classList.add("abierto");
+            $id("asistente-errores").style.display = "none";
+            cambiarModoAsistente();
+            refrescarIlustracion();
+            const primero = $id("claro_ancho");
+            if (primero) { try { primero.focus({ preventScroll: true }); } catch (e) { primero.focus(); } }
         }
 
         function cerrarAsistente() {
-            // "Minimiza" la ventana: los datos capturados se conservan para volver a abrirla
-            document.getElementById("modal-asistente").classList.remove("abierto");
-            // Sin cálculo confirmado no se deja ningún tipo de instalación marcado
-            if (document.getElementById("asistente_usado").value !== "si") { marcarInstalacion(null); }
-        }
-
-        function asistenteAbierto() {
-            return document.getElementById("modal-asistente").classList.contains("abierto");
+            // Se esconde el panel; los datos capturados se conservan para volver a abrirlo.
+            $id("panel-asistente").classList.remove("abierto");
+            // Sin cálculo confirmado, la ilustración vuelve a ser solo la foto de referencia.
+            refrescarIlustracion();
         }
 
         function quitarAsistente() {
@@ -1048,46 +1236,71 @@
             cerrarAsistente();
         }
 
+        // Clic en el fondo oscuro cierra la ventana
+        $id("panel-asistente").addEventListener("mousedown", function (e) { if (e.target === this) { cerrarAsistente(); } });
         document.addEventListener("keydown", function (e) {
             if (e.key === "Escape" && asistenteAbierto()) { cerrarAsistente(); }
         });
 
         function bloquearMedidas(bloquear) {
-            document.getElementById("ancho").readOnly = bloquear;
-            document.getElementById("alto").readOnly = bloquear;
+            $id("ancho").readOnly = bloquear;
+            $id("alto").readOnly = bloquear;
         }
 
         function invalidarAsistente() {
-            document.getElementById("asistente_usado").value = "";
+            $id("asistente_usado").value = "";
+            calculoConfirmado = null;
             bloquearMedidas(false);
-            document.getElementById("asistente-resumen").style.display = "none";
-            document.getElementById("asistente-errores").style.display = "none";
-            marcarInstalacion(null);
+            $id("asistente-resumen").style.display = "none";
+            $id("asistente-errores").style.display = "none";
+            $id("inst-nota").style.display = "none";
+            $id("inst-perfil").style.display = "none";
+            refrescarIlustracion();
         }
 
+        // ---------- Ventana del asistente ----------
         function cambiarModoAsistente() {
-            const guiado = document.getElementById("modo-guiado").checked;
-            document.getElementById("asistente-guiado").style.display = guiado ? "block" : "none";
-            document.getElementById("asistente-directo").style.display = guiado ? "none" : "block";
+            const guiado = $id("modo-guiado").checked;
+            $id("asi-dialogo").classList.toggle("modo-directo", !guiado);
+            $id("asistente-errores").style.display = "none";
             mostrarColumnas();
+            mostrarTrabe();
         }
 
         // El ancho de las columnas solo se pide cuando la instalación es "por dentro"
         function mostrarColumnas() {
-            const guiado = document.getElementById("modo-guiado").checked;
+            const guiado = $id("modo-guiado").checked;
             const porDentro = guiado
-                ? document.getElementById("columnas-si").checked
-                : document.getElementById("tipo_instalacion_directo").value === "por_dentro";
-            document.getElementById("asistente-columnas").style.display = porDentro ? "block" : "none";
+                ? $id("columnas-si").checked
+                : $id("tipo_instalacion_directo").value === "por_dentro";
+            $id("asistente-columnas").style.display = porDentro ? "block" : "none";
         }
 
         function mostrarTrabe() {
-            const hay = document.getElementById("trabe-si").checked;
-            document.getElementById("grupo-trabe").style.display = hay ? "block" : "none";
+            $id("grupo-trabe").style.display = $id("trabe-si").checked ? "block" : "none";
+        }
+
+        // Revisa lo básico antes de consultar al servidor (el cálculo oficial sigue siendo el del servidor)
+        function calcularDesdePopup() {
+            const errores = [];
+            const lleno = function (id) { return $id(id).value.trim() !== ""; };
+            if (!(parseFloat($id("claro_ancho").value) > 0)) { errores.push("Captura el ancho del hueco, en centímetros."); }
+            if (!(parseFloat($id("claro_alto").value) > 0)) { errores.push("Captura el alto del hueco (del piso a la parte de abajo de la trabe, o al techo si no hay trabe), en centímetros."); }
+            if ($id("modo-guiado").checked) {
+                if (!$id("columnas-si").checked && !$id("columnas-no").checked) { errores.push("Elige si hay muro o columna a los lados del hueco."); }
+                if ($id("columnas-si").checked && (!lleno("columna_izq_cm") || !lleno("columna_der_cm"))) {
+                    errores.push("Captura cuánto mide el muro o columna de cada lado, en centímetros.");
+                }
+                if (!$id("trabe-si").checked && !$id("trabe-no").checked) { errores.push("Elige si hay trabe arriba del hueco."); }
+                if ($id("trabe-si").checked && !lleno("altura_trabe_cm")) { errores.push("Captura cuánto mide la trabe de alto, en centímetros."); }
+            }
+            if (errores.length) { mostrarErroresAsistente(errores); return; }
+            $id("asistente-errores").style.display = "none";
+            calcularAsistente();
         }
 
         function mostrarErroresAsistente(lista) {
-            const caja = document.getElementById("asistente-errores");
+            const caja = $id("asistente-errores");
             caja.innerHTML = "";
             lista.forEach(function (msg) {
                 const d = document.createElement("div");
@@ -1098,12 +1311,12 @@
         }
 
         function aplicarResultadoAsistente(res) {
-            document.getElementById("ancho").value = res.ancho_final;
-            document.getElementById("alto").value = res.alto_final;
-            document.getElementById("asistente_usado").value = "si";
+            $id("ancho").value = res.ancho_final_cm;
+            $id("alto").value = res.alto_final_cm;
+            $id("asistente_usado").value = "si";
             bloquearMedidas(true);
 
-            const caja = document.getElementById("asistente-resumen");
+            const caja = $id("asistente-resumen");
             caja.innerHTML = "";
 
             function linea(titulo, texto) {
@@ -1118,22 +1331,30 @@
                 caja.appendChild(d);
             }
 
-            linea("Instalación:", res.tipo_instalacion.texto);
-            if (res.perfil && res.perfil.aplica) { linea("", res.perfil.texto); }
-            marcarInstalacion(res.tipo_instalacion.clave, res.tipo_instalacion.texto, res.perfil, res.remate);
+            const pl = res.plano;
+            const tit = document.createElement("div");
+            tit.className = "resumen-titular";
+            tit.textContent = "Tu portón mide " + pl.titular;
+            caja.appendChild(tit);
 
-            const a = res.antepecho;
-            if (a.necesita) {
-                linea(a.etiqueta + ":", a.texto);
-                if (a.detalle) { linea("", a.detalle); }
-            } else {
-                linea("Antepecho:", "No se requiere.");
-            }
+            const sub = document.createElement("div");
+            sub.className = "mb-1";
+            sub.textContent = "Además, la instalación lleva:";
+            caja.appendChild(sub);
+            pl.piezas.forEach(function (p) {
+                linea(p.titulo + ":", p.texto);
+                if (p.detalle) { linea("", p.detalle); }
+            });
 
-            linea("Final:", res.ancho_final + " m de ancho × " + res.alto_final + " m de alto");
+            (res.avisos || []).forEach(function (t) {
+                const av = document.createElement("div");
+                av.className = "asistente-avisos";
+                av.textContent = "Revisa: " + t;
+                caja.appendChild(av);
+            });
 
             const nota = document.createElement("small");
-            nota.textContent = "Ya se llenaron Ancho y Alto. Continúa con el formulario y da clic en GENERAR.";
+            nota.textContent = "Ya se llenaron Ancho y Alto con estas medidas. Continúa con el formulario y da clic en GENERAR.";
             caja.appendChild(nota);
 
             const acciones = document.createElement("div");
@@ -1141,7 +1362,7 @@
             const editar = document.createElement("button");
             editar.type = "button";
             editar.className = "asistente-quitar";
-            editar.textContent = "Editar medidas del levantamiento";
+            editar.textContent = "Cambiar las medidas del hueco";
             editar.onclick = abrirAsistente;
             const quitar = document.createElement("button");
             quitar.type = "button";
@@ -1154,14 +1375,29 @@
 
             caja.style.display = "block";
 
-            // Se cierra la ventana y se continúa con el flujo normal del formulario
+            // Textos bajo la ilustración
+            const notaInst = $id("inst-nota");
+            notaInst.textContent = res.tipo_instalacion.texto;
+            notaInst.style.display = "block";
+            const cajaPerfil = $id("inst-perfil");
+            const hayPerfil = !!(res.perfil && res.perfil.aplica);
+            cajaPerfil.style.display = hayPerfil ? "block" : "none";
+            cajaPerfil.textContent = hayPerfil ? res.perfil.texto : "";
+            cajaPerfil.classList.toggle("con-perfil", hayPerfil && !!res.perfil.necesita);
+
+            // La ilustración queda con el resultado confirmado por el servidor y el panel se esconde
+            calculoConfirmado = estadoDesdeServidor(res);
+            instVista = "frente";
             cerrarAsistente();
         }
 
         // Lee los campos del asistente tal como se enviarán al servidor
         function datosAsistente() {
             const pares = [];
-            document.getElementById("panel-asistente").querySelectorAll("input, select").forEach(function (el) {
+            // Los campos del claro viven sobre la ilustración (fuera del panel), por eso se agregan aparte
+            const campos = Array.prototype.slice.call($id("panel-asistente").querySelectorAll("input, select"));
+            [$id("claro_ancho"), $id("claro_alto")].forEach(function (c) { if (campos.indexOf(c) === -1) { campos.push(c); } });
+            campos.forEach(function (el) {
                 if (!el.name || el.name === "asistente_usado") return;
                 if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
                 pares.push([el.name, el.value]);
@@ -1172,8 +1408,6 @@
         function firmaAsistente() {
             return datosAsistente().map(function (p) { return p.join("="); }).join("&");
         }
-
-        let firmaUltimoCalculo = null;
 
         function calcularAsistente() {
             const datos = new FormData();
@@ -1202,35 +1436,38 @@
         // Si algún dato del asistente cambió respecto al último cálculo, hay que volver a calcular.
         // Se compara el CONTENIDO (no solo el evento): el navegador puede disparar un "change"
         // tardío al salir de un campo (por ejemplo después de Enter) aunque el valor sea el mismo.
+        // En cualquier caso se redibuja la vista previa con lo que haya en el panel.
         function alCambiarAsistente() {
             if (firmaAsistente() !== firmaUltimoCalculo) {
-                invalidarAsistente();
+                invalidarAsistente();   // también redibuja
+            } else {
+                refrescarIlustracion();
             }
         }
-        document.getElementById("panel-asistente").addEventListener("input", alCambiarAsistente);
-        document.getElementById("panel-asistente").addEventListener("change", alCambiarAsistente);
-
-
-        // Enter dentro del asistente calcula (no envía el formulario completo)
-        document.getElementById("panel-asistente").addEventListener("keydown", function (e) {
-            if (e.key === "Enter" && e.target.tagName === "INPUT") {
-                e.preventDefault();
-                calcularAsistente();
-            }
+        ["panel-asistente"].forEach(function (id) {
+            $id(id).addEventListener("input", alCambiarAsistente);
+            $id(id).addEventListener("change", alCambiarAsistente);
+            // Enter dentro del asistente calcula (no envía el formulario completo)
+            $id(id).addEventListener("keydown", function (e) {
+                if (e.key === "Enter" && e.target.tagName === "INPUT") {
+                    e.preventDefault();
+                    calcularDesdePopup();
+                }
+            });
         });
 
-        function validarFormulario(){  // funcion agregada 12/03/2026 para mandar alertas de unidades maximas permitidas
+        function validarFormulario(){  // alertas de unidades y límites máximos permitidos (todo en cm)
 
-            // Con la ventana del asistente abierta no se genera: primero hay que calcular o cerrarla
-            if (asistenteAbierto() && document.getElementById("asistente_usado").value !== "si") {
-                alert("Da clic en 'Calcular medidas finales' o cierra la ventana del asistente para capturar el ancho y alto manualmente.");
+            // Con el panel del asistente abierto no se genera: primero hay que calcular o cerrarlo
+            if (asistenteAbierto() && $id("asistente_usado").value !== "si") {
+                alert("Da clic en 'Calcular medidas finales' o cierra el asistente para capturar el ancho y alto manualmente.");
                 return false;
             }
 
-            let ancho = parseFloat(document.getElementById("ancho").value);
-            let alto = parseFloat(document.getElementById("alto").value);
-            let peso = parseFloat(document.getElementById("peso").value);
-            let tipoPorton = document.getElementById("tipo_porton").value;
+            let ancho = parseFloat($id("ancho").value);
+            let alto = parseFloat($id("alto").value);
+            let peso = parseFloat($id("peso").value);
+            let tipoPorton = $id("tipo_porton").value;
 
             // Validar campos vacíos
             if(isNaN(ancho) || isNaN(alto)){
@@ -1238,20 +1475,15 @@
                 return false;
             }
 
-            // // Detectar centímetros
-            // if(ancho > 20 || alto > 20){
-            //     alert("Las medidas parecen estar en centímetros. Ingresa el ancho y alto en metros (ejemplo: 3.20).");
-            //     return false;
-            // }
-            // Detectar centímetros
+            // Detectar metros
             let errores = [];
 
-            if(ancho > 20){
-                errores.push("El ancho parece estar en centímetros. Ingresa el valor en metros (ejemplo: 3.20).");
+            if(ancho < 20){
+                errores.push("El ancho parece estar en metros. Ingresa el valor en centímetros (ejemplo: 320).");
             }
 
-            if(alto > 20){
-                errores.push("El alto parece estar en centímetros. Ingresa el valor en metros (ejemplo: 2.50).");
+            if(alto < 10){
+                errores.push("El alto parece estar en metros. Ingresa el valor en centímetros (ejemplo: 250).");
             }
 
             if(errores.length > 0){
@@ -1259,15 +1491,14 @@
                 return false;
             }
 
-
             // Validar límites máximos
-            if(ancho > 7.32){
-                alert("El ancho máximo permitido es 7.32 metros.");
+            if(ancho > 732){
+                alert("El ancho máximo permitido es 732 centímetros.");
                 return false;
             }
 
-            if(alto > 2.70){  //3.22
-                alert("El alto máximo permitido es 2.70 metros."); //3.22
+            if(alto > 270){
+                alert("El alto máximo permitido es 270 centímetros.");
                 return false;
             }
 
@@ -1299,5 +1530,3 @@
 </body>
 
 </html>
-
-

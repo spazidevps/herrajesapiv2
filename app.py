@@ -50,6 +50,11 @@ def asistente_calcular():
         return jsonify({'ok': False, 'errores': e.errores}), 400
     return jsonify({'ok': True, **datos})
 
+def _cm(metros):
+    """Metros del motor -> centímetros para mostrar (446.0 -> 446, 217.5 -> 217.5)."""
+    n = round(metros * 100, 2)
+    return int(n) if n == int(n) else n
+
 # ================= HERREAJES =================
 @app.route('/calcular', methods=['POST'])
 def calcular():
@@ -62,11 +67,12 @@ def calcular():
             levantamiento = calcular_levantamiento(request.form)
         except LevantamientoError as e:
             return render_template('GHerrajes.html', errores=e.errores), 400
-        ancho = levantamiento['ancho_final']
+        ancho = levantamiento['ancho_final']   # metros (motor de cálculo)
         alto = levantamiento['alto_final']
     else:
-        ancho = float(request.form.get('ancho'))
-        alto = float(request.form.get('alto'))
+        # El formulario captura en CENTÍMETROS; el motor de cálculo trabaja en metros.
+        ancho = round(float(request.form.get('ancho')) / 100, 4)
+        alto = round(float(request.form.get('alto')) / 100, 4)
 
     tipo_porton = request.form.get('tipo_porton')
     peso_form = request.form.get('peso')
@@ -111,8 +117,8 @@ def calcular():
 
     return render_template(
         'resultado_herrajes.html',
-        ancho=ancho,
-        alto=alto,
+        ancho=_cm(ancho),   # la pantalla de resultados muestra centímetros
+        alto=_cm(alto),
         peso_confirmacion=peso_real,  # 🔥 ya correcto
         resultado=resultado,
         rieles=rieles,

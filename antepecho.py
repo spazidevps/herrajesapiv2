@@ -10,12 +10,13 @@ ni peso. Lo único que afecta del portón es su ALTO FINAL (calcular_alto_final)
 
 Convención de medidas:
     - alto_claro: del piso a la parte de ABAJO de la trabe (o al techo si no hay trabe).
-    - Todas las medidas de entrada/salida de alto y ancho van en METROS.
-    - Todas las medidas de antepecho/trabe van en CENTÍMETROS.
+    - Al usuario SIEMPRE se le muestra y pide en CENTÍMETROS.
+    - Internamente, el alto y el ancho del motor van en METROS (la conversión cm <-> m
+      se hace solo en levantamiento.py y app.py).
+    - Las medidas de antepecho/trabe van en CENTÍMETROS.
 """
 
 ANTEPECHO_ESTANDAR_CM = 35   # Altura mínima de antepecho (espacio sólido para anclar el mecanismo)
-TRASLAPE_CM = 5              # Traslape entre el antepecho y el panel superior del portón
 UMBRAL_PANEL_CM = 15         # Antepecho a fabricar >= 15 cm -> panel Spazi | < 15 cm -> herrería
 
 
@@ -62,16 +63,15 @@ def calcular_antepecho(tiene_trabe, altura_trabe_cm=0):
 
 def calcular_alto_final(alto_claro_m, antepecho_cm):
     """
-    Alto final del portón.
+    Alto final del portón (m).
 
-    Con antepecho:  alto_final = alto_claro - antepecho + traslape (5 cm)
-    Sin antepecho:  alto_final = alto_claro
+    El alto del claro se mide del PISO a la parte de ABAJO de la trabe
+    (o al techo si no hay trabe) y no hay traslape:
+        alto_final = alto_claro - antepecho
 
-    Ejemplos validados:
-        claro 2.425, sin trabe (antepecho 35)  -> 2.425 - 0.35 + 0.05 = 2.125
-        claro 2.40,  trabe 12 cm (antepecho 23) -> 2.40  - 0.23 + 0.05 = 2.22
-        claro 2.41,  trabe 28 cm (antepecho 7)  -> 2.41  - 0.07 + 0.05 = 2.39
+    Ejemplos (cm):
+        claro 241, sin trabe            -> antepecho 35 -> 241 - 35 = 206
+        claro 241, trabe 28             -> antepecho  7 -> 241 -  7 = 234
+        claro 241, trabe de 35 o más    -> sin antepecho -> 241
     """
-    if antepecho_cm and antepecho_cm > 0:
-        return round(alto_claro_m - (antepecho_cm / 100) + (TRASLAPE_CM / 100), 3)
-    return round(alto_claro_m, 3)
+    return round(alto_claro_m - (float(antepecho_cm or 0) / 100), 3)

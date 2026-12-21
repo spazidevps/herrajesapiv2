@@ -6,7 +6,7 @@ valores confirmados por la usuaria.
 
 - ENTRE PAREDES: el lugar NO tiene columnas ni muros propios donde fijar el portón,
   así que se fabrican chambranas (sustituyen a las columnas).
-      ancho_final = ancho_claro - 9 cm   (9 cm EN TOTAL = un par de chambranas de 4.5 cm c/u)
+      ancho_final = ancho_claro - 7 cm   (7 cm EN TOTAL = un par de chambranas de 3.5 cm c/u)
 
 - POR DENTRO: el lugar SÍ tiene columnas o muros propios; no se agrega material.
       ancho_final = ancho_claro + 7 cm
@@ -23,13 +23,13 @@ El perfil NO cambia el ancho final del portón (sigue siendo ancho_claro + 7 cm)
 ENTRE_PAREDES = 'entre_paredes'
 POR_DENTRO = 'por_dentro'
 
-AJUSTE_ENTRE_PAREDES_CM = 9   # resta TOTAL (par de chambranas)
+AJUSTE_ENTRE_PAREDES_CM = 7   # resta TOTAL (par de chambranas)
 AJUSTE_POR_DENTRO_CM = 7      # suma
 COLUMNA_MINIMA_CM = 7         # ancho mínimo de cada columna/muro propio (menos -> perfil)
 
 
 def _fmt(numero):
-    """4.5 -> '4.5' | 9.0 -> '9'"""
+    """3.5 -> '3.5' | 7.0 -> '7'"""
     return f"{numero:.2f}".rstrip('0').rstrip('.')
 
 
@@ -51,12 +51,12 @@ def describir_instalacion(tipo_instalacion):
         por_chambrana = AJUSTE_ENTRE_PAREDES_CM / 2
         return {
             'clave': ENTRE_PAREDES,
-            'texto': f"Entre paredes (con chambranas: 1 par de {_fmt(por_chambrana)} cm c/u)",
+            'texto': f"Entre paredes: no hay muro ni columna a los lados, se ponen chambranas (1 par de {_fmt(por_chambrana)} cm de ancho cada una)",
             'chambrana_cm': por_chambrana,
         }
     return {
         'clave': POR_DENTRO,
-        'texto': "Por dentro (sin chambranas)",
+        'texto': "Por dentro: se fija en los muros o columnas del lugar (sin chambranas)",
         'chambrana_cm': 0,
     }
 
@@ -85,11 +85,11 @@ def describir_perfiles(perfiles):
     """Texto listo para mostrar. perfiles = resultado de calcular_perfiles()."""
     minimo = _fmt(COLUMNA_MINIMA_CM)
     if not perfiles['necesita']:
-        return f"Columnas de {minimo} cm o más: no requiere perfil."
+        return f"Las columnas miden {minimo} cm o más: no se necesita perfil."
     partes = []
     for l in perfiles['lados']:
         if l['necesita']:
             partes.append(f"{l['lado']} {_fmt(l['perfil_cm'])} cm (columna de {_fmt(l['columna_cm'])} cm)")
         else:
             partes.append(f"{l['lado']} no requiere (columna de {_fmt(l['columna_cm'])} cm)")
-    return f"Perfil para completar las columnas a {minimo} cm: " + ", ".join(partes) + "."
+    return f"Una columna mide menos de {minimo} cm, por eso se agrega un perfil para completarla: " + ", ".join(partes) + "."
